@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>國二第三次月考｜自動對答與詳解系統</title>
+  <title>國二第三次月考｜自動更新難度刷題系統</title>
   <style>
     :root {
       --bg: #f2f4f7;
@@ -24,16 +24,20 @@
       background: var(--bg);
       color: var(--ink);
     }
-    .wrap { max-width: 840px; margin: 16px auto 40px; padding: 0 14px; }
+    .wrap { max-width: 900px; margin: 16px auto 44px; padding: 0 14px; }
     .topbar {
       display: flex; justify-content: space-between; align-items: center;
       margin-bottom: 12px; gap: 8px; flex-wrap: wrap;
     }
     .brand { font-size: 18px; font-weight: 700; }
+    .badges { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
     .badge {
       font-size: 12px; color: var(--sub); background: #e5e7eb;
-      padding: 4px 10px; border-radius: 999px;
+      padding: 4px 10px; border-radius: 999px; font-weight: 600;
     }
+    .badge.lv-1 { background: #dcfce7; color: #166534; }
+    .badge.lv-2 { background: #dbeafe; color: #1e40af; }
+    .badge.lv-3 { background: #fef3c7; color: #92400e; }
     .update-banner {
       display: none; align-items: center; justify-content: space-between; gap: 10px;
       background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af;
@@ -44,18 +48,33 @@
       box-shadow: 0 4px 18px rgba(0,0,0,.05); margin-bottom: 12px;
     }
     .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    select, button {
+    select, button, input[type="text"] {
       padding: 9px 13px; border-radius: 10px; border: 1px solid var(--line);
-      background: #fff; color: var(--ink); font-size: 14px; cursor: pointer; font-weight: 500;
+      background: #fff; color: var(--ink); font-size: 14px; font-weight: 500;
     }
+    button { cursor: pointer; }
     button.pri { background: var(--pri); color: #fff; border-color: var(--pri); }
     button.warn { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
     .kpi-row {
-      display: flex; gap: 14px; flex-wrap: wrap; margin-top: 12px;
+      display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px;
       padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; color: var(--sub);
     }
     .kpi-row b { color: var(--ink); }
-    .q-meta { font-size: 13px; color: var(--pri); font-weight: 600; margin-bottom: 6px; }
+    .q-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .q-meta { font-size: 13px; color: var(--pri); font-weight: 600; }
+    .q-type {
+      font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: #e0f2fe; color: #0369a1;
+    }
+    .q-diff {
+      font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: #f3f4f6; color: #374151;
+    }
+    .q-passage {
+      background: #f8fafc; border: 1px solid var(--line); border-radius: 12px;
+      padding: 12px 14px; font-size: 14.5px; line-height: 1.65; color: #334155;
+      margin-bottom: 12px; display: none;
+    }
     .q-stem { font-size: 19px; line-height: 1.55; font-weight: 600; margin: 4px 0 14px; }
     .opt {
       display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
@@ -63,7 +82,7 @@
       border: 1.5px solid var(--line); background: #f9fafb; font-size: 15px; line-height: 1.4;
     }
     .opt-key {
-      min-width: 26px; height: 26px; border-radius: 8px; background: #e5e7eb;
+      min-width: 28px; height: 28px; border-radius: 8px; background: #e5e7eb;
       display: inline-flex; align-items: center; justify-content: center;
       font-weight: 700; font-size: 13px; color: #374151;
     }
@@ -71,6 +90,8 @@
     .opt.ok .opt-key { background: var(--ok); color: #fff; }
     .opt.bad { background: var(--bad-bg); border-color: var(--bad); }
     .opt.bad .opt-key { background: var(--bad); color: #fff; }
+    .fill-box { display: none; gap: 8px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
+    .fill-box input { flex: 1; min-width: 200px; font-size: 16px; }
     .result-tag {
       display: inline-block; font-size: 13px; font-weight: 700;
       padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;
@@ -88,8 +109,11 @@
 <body>
   <div class="wrap">
     <div class="topbar">
-      <div class="brand">國二第三次月考｜自動對答與詳解</div>
-      <div class="badge" id="verBadge">v2.1.0</div>
+      <div class="brand">國二第三次月考｜自動更新難度刷題</div>
+      <div class="badges">
+        <span class="badge lv-2" id="diffBadge">難度：進階 (Lv.2)</span>
+        <span class="badge" id="verBadge">v2.3.0</span>
+      </div>
     </div>
 
     <div class="update-banner" id="updateBanner">
@@ -100,40 +124,64 @@
     <div class="card">
       <div class="controls">
         <select id="subjectSel">
-          <option value="all">全部範圍（國文／地理／理化）</option>
-          <option value="chinese">國文（康軒 115 上・2上 7～10）</option>
-          <option value="geo">地理（二上 第5～6課・東北亞）</option>
-          <option value="science">理化（第5章 熱學／第6章 元素與化學式）</option>
+          <option value="all">全部科目（均衡輪替）</option>
+          <option value="chinese">國文（康軒 2上 7～10）</option>
+          <option value="geo">地理（二上 第5～6課）</option>
+          <option value="science">理化（第5～6章 全小節）</option>
         </select>
         <select id="scopeSel">
-          <option value="all">全部小節</option>
+          <option value="all">全章節自動輪替</option>
           <option value="cn_7_10">國文 2上 7～10</option>
-          <option value="geo_5">地理 第5課 自然環境</option>
-          <option value="geo_6">地理 第6課 經濟發展</option>
+          <option value="geo_5">地理 第5課 東北亞自然環境</option>
+          <option value="geo_6">地理 第6課 東北亞經濟發展</option>
           <option value="sci_5_1">理化 5.1 溫度與溫度計</option>
           <option value="sci_5_2">理化 5.2 熱量與比熱</option>
           <option value="sci_5_3">理化 5.3 熱對物質的影響</option>
           <option value="sci_5_4">理化 5.4 熱的傳播方式</option>
-          <option value="sci_6_1_2">理化 6.1～6.2 元素與週期表</option>
-          <option value="sci_6_3_4">理化 6.3～6.4 化合物與化學式</option>
+          <option value="sci_6_1">理化 6.1 元素的探索</option>
+          <option value="sci_6_2">理化 6.2 元素週期表</option>
+          <option value="sci_6_3">理化 6.3 化合物與原子概念</option>
+          <option value="sci_6_4">理化 6.4 分子與化學式</option>
+        </select>
+        <select id="typeSel">
+          <option value="auto">題型：自動混搭</option>
+          <option value="mcq">單選題</option>
+          <option value="tf">是非題</option>
+          <option value="fill">填充題</option>
+          <option value="case">題組／判讀題</option>
+        </select>
+        <select id="diffModeSel">
+          <option value="auto">難度：自動自適應</option>
+          <option value="1">鎖定：基礎 (Lv.1)</option>
+          <option value="2">鎖定：進階 (Lv.2)</option>
+          <option value="3">鎖定：段考挑戰 (Lv.3)</option>
         </select>
         <button id="btnWrong">錯題重練 (<span id="wrongCnt">0</span>)</button>
-        <button id="btnPlus10">+10 範圍題</button>
         <button class="pri" id="btnSync">同步更新</button>
       </div>
       <div class="kpi-row">
         <span>題庫：<b id="kpiTotal">0</b></span>
         <span>作答：<b id="kpiDone">0</b></span>
         <span>答對率：<b id="kpiRate">0%</b></span>
-        <span>自動生題：<b id="kpiAuto">開啟</b></span>
+        <span>連對／連錯：<b id="kpiStreak">0 / 0</b></span>
+        <span>章節覆蓋：<b id="kpiCoverage">0/11</b></span>
         <span id="syncStatus">狀態：就緒</span>
       </div>
     </div>
 
     <div class="card">
-      <div class="q-meta" id="qMeta"></div>
+      <div class="q-head">
+        <span class="q-type" id="qType">單選題</span>
+        <span class="q-diff" id="qDiff">進階</span>
+        <span class="q-meta" id="qMeta"></span>
+      </div>
+      <div class="q-passage" id="qPassage"></div>
       <div class="q-stem" id="qStem"></div>
       <div id="qOpts"></div>
+      <div class="fill-box" id="fillBox">
+        <input type="text" id="fillInput" placeholder="輸入答案後按「送出對答」" />
+        <button class="pri" id="btnSubmitFill">送出對答</button>
+      </div>
       <div class="explain" id="qExplain">
         <div id="qResultTag"></div>
         <div id="qExplainText"></div>
@@ -141,91 +189,43 @@
       <div class="footer-actions">
         <button class="pri" id="btnNext">下一題（Enter）</button>
         <button id="btnReveal">直接對答與看詳解</button>
-        <button id="btnToggleAuto">切換自動生題</button>
       </div>
-      <div class="hint">作答後自動對答並顯示詳解；快捷鍵 A / B / C / D 作答，Enter 下一題。</div>
+      <div class="hint">連對 2 題自動升難度、連錯 2 題自動降難度；快捷鍵：單選 A–D、是非 O/X、填充 Enter。</div>
     </div>
   </div>
 
 <script>
-const APP_VERSION = "2.1.0";
+const APP_VERSION = "2.3.0";
 const VERSION_URL = "./version.json";
-const SHEET_API_URL = ""; // 選填：Google Apps Script Web App 網址
+const SHEET_API_URL = "";
 
-const LS = {
-  bank: "g8_m3_bank_v21",
-  wrong: "g8_m3_wrong_v21",
-  stats: "g8_m3_stats_v21",
-  auto: "g8_m3_auto_v21"
-};
+const DIFF_LABELS = { 1: "基礎", 2: "進階", 3: "段考挑戰" };
+const TYPES = ["mcq", "tf", "fill", "case"];
+const TYPE_NAMES = { mcq: "單選題", tf: "是非題", fill: "填充題", case: "題組／判讀題" };
 
-const SEED_BANK = [
-  {
-    id: "cn_1", subject: "chinese", scopeKey: "cn_7_10", label: "國文・康軒", scope: "2上 7～10",
-    stem: "作答文言與白話對照題組時，最不容易被誘答選項干擾的順序為何？",
-    opts: ["先猜選項再回看原文", "圈出主詞、時間與轉折詞後逐項核對證據", "只看文章最後一句", "忽略標點符號直接連讀"],
-    ans: 1,
-    explain: "先定位主詞、時間與轉折詞（如「然」、「但」、「是以」），再逐一核對選項是否有原文依據。"
-  },
-  {
-    id: "geo_5_1", subject: "geo", scopeKey: "geo_5", label: "地理・二上", scope: "第5課 東北亞的自然環境",
-    stem: "東北亞冬季冷空氣南下經過海面吸濕後，遇到山脈迎風坡抬升，最容易出現哪種現象？",
-    opts: ["全年乾燥無雨", "迎風坡降雪量增加", "氣溫大幅上升成為熱帶", "日夜溫差消失"],
-    ans: 1,
-    explain: "冷氣團吸熱增濕後遇地形抬升冷卻凝結，常在迎風坡形成明顯降雪。"
-  },
-  {
-    id: "geo_6_1", subject: "geo", scopeKey: "geo_6", label: "地理・二上", scope: "第6課 東北亞的經濟發展",
-    stem: "面對少子高齡化與勞力下降，東北亞工業國家最常見的產業轉型策略為何？",
-    opts: ["全面退回傳統農耕", "發展自動化、AI 與高附加價值產業", "停止對外貿易", "只依賴單一礦產出口"],
-    ans: 1,
-    explain: "勞力縮減時，透過自動化設備、研發設計與高附加價值製造可維持競爭力。"
-  },
-  {
-    id: "sci_5_1_1", subject: "science", scopeKey: "sci_5_1", label: "理化・第5章", scope: "5.1 溫度與溫度計",
-    stem: "水銀溫度計能測溫，主要是利用物質的哪一種性質？",
-    opts: ["熱脹冷縮", "比熱固定不變", "導電性良好", "密度永遠大於水"],
-    ans: 0,
-    explain: "溫度上升時液柱膨脹上升、下降時收縮下降，因此以熱脹冷縮作為刻度依據。"
-  },
-  {
-    id: "sci_5_2_1", subject: "science", scopeKey: "sci_5_2", label: "理化・第5章", scope: "5.2 熱量與比熱",
-    stem: "質量相同的甲、乙兩液體吸收相同熱量後，甲溫升較大，下列何者正確？",
-    opts: ["甲比熱較大", "乙比熱較大", "兩者比熱相等", "無法比較比熱"],
-    ans: 1,
-    explain: "由 H = m × s × ΔT 可知，H 與 m 相同時，ΔT 越大代表比熱 s 越小，故乙的比熱較大。"
-  },
-  {
-    id: "sci_5_3_1", subject: "science", scopeKey: "sci_5_3", label: "理化・第5章", scope: "5.3 熱對物質的影響",
-    stem: "下列哪一項現象最能說明「熱對物質體積的影響」？",
-    opts: ["鐵軌接縫預留伸縮縫", "冰塊融化時溫度保持 0℃", "食鹽溶於水形成水溶液", "鐵粉被磁鐵吸引"],
-    ans: 0,
-    explain: "夏季高溫使鐵軌膨脹，預留伸縮縫可避免拱起變形；冰融化吸熱但溫度維持 0℃ 屬於相變化。"
-  },
-  {
-    id: "sci_5_4_1", subject: "science", scopeKey: "sci_5_4", label: "理化・第5章", scope: "5.4 熱的傳播方式",
-    stem: "太陽熱能穿過太空抵達地球，主要靠哪一種傳播方式？",
-    opts: ["傳導", "對流", "輻射", "蒸發"],
-    ans: 2,
-    explain: "太空近乎真空，缺乏介質因此無法靠傳導或對流，只能以電磁波形式的輻射傳熱。"
-  },
-  {
-    id: "sci_6_1_1", subject: "science", scopeKey: "sci_6_1_2", label: "理化・第6章", scope: "6.1～6.2 元素與週期表",
-    stem: "元素週期表中，同一「族」的元素通常具有什麼共同特徵？",
-    opts: ["原子量完全相同", "價電子數相同、化學性質相似", "熔點與沸點完全一致", "都是金屬元素"],
-    ans: 1,
-    explain: "同族元素因最外層價電子數相同，化學反應性與化合物組成通常相似。"
-  },
-  {
-    id: "sci_6_4_1", subject: "science", scopeKey: "sci_6_3_4", label: "理化・第6章", scope: "6.3～6.4 化合物與化學式",
-    stem: "關於化學式 H₂O 的敘述，下列何者正確？",
-    opts: ["由 2 個氫原子與 2 個氧原子組成", "表示水分子由 2 個氫原子與 1 個氧原子化合而成", "屬於混合物", "右下角數字可隨意更改"],
-    ans: 1,
-    explain: "化學式右下角數字代表組成比例：1 個 H₂O 分子含 2 個 H 原子與 1 個 O 原子。"
-  }
+const ALL_SCOPES = [
+  { key: "cn_7_10", sub: "chinese", label: "國文・康軒", scope: "2上 7～10" },
+  { key: "geo_5",   sub: "geo",     label: "地理・二上",   scope: "第5課 東北亞的自然環境" },
+  { key: "geo_6",   sub: "geo",     label: "地理・二上",   scope: "第6課 東北亞的經濟發展" },
+  { key: "sci_5_1", sub: "science", label: "理化・第5章", scope: "5.1 溫度與溫度計" },
+  { key: "sci_5_2", sub: "science", label: "理化・第5章", scope: "5.2 熱量與比熱" },
+  { key: "sci_5_3", sub: "science", label: "理化・第5章", scope: "5.3 熱對物質的影響" },
+  { key: "sci_5_4", sub: "science", label: "理化・第5章", scope: "5.4 熱的傳播方式" },
+  { key: "sci_6_1", sub: "science", label: "理化・第6章", scope: "6.1 元素的探索" },
+  { key: "sci_6_2", sub: "science", label: "理化・第6章", scope: "6.2 元素週期表" },
+  { key: "sci_6_3", sub: "science", label: "理化・第6章", scope: "6.3 化合物與原子概念的發展" },
+  { key: "sci_6_4", sub: "science", label: "理化・第6章", scope: "6.4 分子與化學式" }
 ];
 
-let genSeed = 1;
+const LS = {
+  bank: "g8_m3_bank_v23",
+  wrong: "g8_m3_wrong_v23",
+  stats: "g8_m3_stats_v23",
+  seenScopes: "g8_m3_scopes_v23",
+  cursor: "g8_m3_cursor_v23",
+  diff: "g8_m3_diff_v23"
+};
+
 const shuffle = (arr) => {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
@@ -235,201 +235,355 @@ const shuffle = (arr) => {
   return a;
 };
 
-function genByScope(sub, scopeKey) {
-  const effectiveKey = scopeKey !== "all"
-    ? scopeKey
-    : sub === "chinese" ? "cn_7_10"
-    : sub === "geo" ? (Math.random() < 0.5 ? "geo_5" : "geo_6")
-    : sub === "science" ? ["sci_5_1", "sci_5_2", "sci_5_3", "sci_5_4", "sci_6_1_2", "sci_6_3_4"][Math.floor(Math.random() * 6)]
-    : ["cn_7_10", "geo_5", "geo_6", "sci_5_1", "sci_5_2", "sci_5_3", "sci_5_4", "sci_6_1_2", "sci_6_3_4"][Math.floor(Math.random() * 9)];
-
-  if (effectiveKey === "sci_5_2") {
-    const m = [100, 200, 250, 500][Math.floor(Math.random() * 4)];
-    const dT = [4, 6, 10, 15, 20][Math.floor(Math.random() * 5)];
-    const H = m * dT;
-    const ansText = `${H} cal`;
-    const opts = shuffle([ansText, `${H * 2} cal`, `${Math.round(H / 2)} cal`, `${m + dT} cal`]);
-    return {
-      id: `gen_${effectiveKey}_${Date.now()}_${genSeed++}`,
-      subject: "science", scopeKey: effectiveKey, label: "理化・第5章", scope: "5.2 熱量與比熱（自動出題）",
-      stem: `質量 ${m} g 的水（比熱 1 cal/g·℃）升溫 ${dT} ℃，需吸收多少熱量？`,
-      opts, ans: opts.indexOf(ansText),
-      explain: `H = m × s × ΔT = ${m} × 1 × ${dT} = ${H} cal。`
-    };
-  }
-
-  if (effectiveKey === "sci_6_3_4") {
-    const items = [
-      { name: "二氧化碳", f: "CO₂", ans: "1 個 C 原子與 2 個 O 原子", exp: "CO₂ 表示每個分子含 1 個碳原子與 2 個氧原子。" },
-      { name: "氨", f: "NH₃", ans: "1 個 N 原子與 3 個 H 原子", exp: "NH₃ 表示每個分子含 1 個氮原子與 3 個氫原子。" },
-      { name: "甲烷", f: "CH₄", ans: "1 個 C 原子與 4 個 H 原子", exp: "CH₄ 表示每個分子含 1 個碳原子與 4 個氫原子。" }
-    ];
-    const p = items[Math.floor(Math.random() * items.length)];
-    const opts = shuffle([p.ans, "原子數與下標相反", "屬於混合物", "僅含單一元素"]);
-    return {
-      id: `gen_${effectiveKey}_${Date.now()}_${genSeed++}`,
-      subject: "science", scopeKey: effectiveKey, label: "理化・第6章", scope: "6.4 分子與化學式（自動出題）",
-      stem: `1 個 ${p.name}（${p.f}）分子的原子組成何者正確？`,
-      opts, ans: opts.indexOf(p.ans), explain: p.exp
-    };
-  }
-
-  const templates = {
-    cn_7_10: {
-      subject: "chinese", label: "國文・康軒", scope: "2上 7～10（自動出題）",
-      stem: "段考遇到「下列何者最『不』恰當」的反向題時，第一步應怎麼做？",
-      ans: "圈出否定詞，逐一刪去符合題意的選項",
-      bad: ["選最長的一項", "直接選 D", "忽略題幹條件"],
-      exp: "先圈出「不、非、未」等否定詞，可避免看反題意。"
+const CHAPTER_DIFF = {
+  cn_7_10: {
+    passage: {
+      1: "國文 2上 7～10 基礎提醒：先抓主詞與核心事件。",
+      2: "國文 2上 7～10 進階提醒：留意轉折詞前後的語氣變化。",
+      3: "國文 2上 7～10 挑戰提醒：比較雙重否定、反詰與誘答陷阱。"
     },
-    geo_5: {
-      subject: "geo", label: "地理・二上", scope: "第5課 自然環境（自動出題）",
-      stem: "同緯度下，內陸與沿海相比，哪一項通常較符合事實？",
-      ans: "內陸年溫差較大，因比熱較小、升降溫較快",
-      bad: ["沿海年溫差一定更大", "兩者完全無差異", "與海陸分布無關"],
-      exp: "陸地比熱小於海洋，升溫與降溫都較快。"
+    1: {
+      mcq: { stem: "閱讀題組時，先找出「誰做了什麼事」，主要目的是？", opts: ["掌握主詞與核心事件", "背誦全部生字", "略過結論", "只看選項長度"], ans: 0, exp: "先定位主詞與動作，可快速建立文章骨架。" },
+      tf:  { stem: "作答國文段考時，看完題幹再看選項通常比盲猜準確。", opts: ["是（O）", "否（X）"], ans: 0, exp: "先理解題意再比對選項，能減少誤判。" },
+      fill:{ stem: "常見轉折詞「但是」可替換為「____」。（填兩字）", accepts: ["然而", "不過", "可是"], ans: "然而 / 不過 / 可是", exp: "三者皆可表示語意轉折。" }
     },
-    geo_6: {
-      subject: "geo", label: "地理・二上", scope: "第6課 經濟發展（自動出題）",
-      stem: "東北亞企業將研發留在本國、組裝移往海外，主要考量為何？",
-      ans: "兼顧技術保護與生產成本控制",
-      bad: ["放棄研發部門", "刻意降低品質", "停止對外貿易"],
-      exp: "核心技術留在國內、組裝外移屬於區域分工策略。"
+    2: {
+      mcq: { stem: "遇到「下列何者最『不』恰當」的反向題，第一步應？", opts: ["圈出否定詞並逐項刪去", "選最長的選項", "跳過題幹", "直接選 D"], ans: 0, exp: "標記否定詞可避免把正確敘述誤判為答案。" },
+      tf:  { stem: "文言短文中，轉折詞後面的句子通常不重要。", opts: ["是（O）", "否（X）"], ans: 1, exp: "轉折詞後常承載作者真正立場。" },
+      fill:{ stem: "成語填空需同時核對褒貶與____對象。", accepts: ["主詞", "適用", "語境"], ans: "主詞 / 語境", exp: "同義詞彙仍須符合主詞與情境。" }
     },
-    sci_5_1: {
-      subject: "science", label: "理化・第5章", scope: "5.1 溫度與溫度計（自動出題）",
-      stem: "攝氏溫標將純水在 1 大氣壓下的冰點與沸點分別定為？",
-      ans: "0℃ 與 100℃",
-      bad: ["32℃ 與 212℃", "0℃ 與 273℃", "-10℃ 與 90℃"],
-      exp: "攝氏溫標以 1 大氣壓下純水凝固點為 0℃、沸點為 100℃。"
-    },
-    sci_5_3: {
-      subject: "science", label: "理化・第5章", scope: "5.3 熱對物質的影響（自動出題）",
-      stem: "雙金屬片受熱會向哪一側彎曲？",
-      ans: "向膨脹係數較小（熱脹較少）的一側彎曲",
-      bad: ["向膨脹較多的一側彎曲", "完全不會彎曲", "只會縮短不會彎曲"],
-      exp: "外層膨脹較多、內層較少，因此整體向膨脹較小的一側彎曲。"
-    },
-    sci_5_4: {
-      subject: "science", label: "理化・第5章", scope: "5.4 熱的傳播方式（自動出題）",
-      stem: "冷氣機通常裝在房間高處，主要是利用哪一種原理？",
-      ans: "對流（冷空氣密度大下沉、熱空氣上升）",
-      bad: ["固體傳導", "真空輻射", "毛細現象"],
-      exp: "冷空氣下沉、暖空氣上升形成對流循環，可更快降低室溫。"
-    },
-    sci_6_1_2: {
-      subject: "science", label: "理化・第6章", scope: "6.1～6.2 元素與週期表（自動出題）",
-      stem: "在元素週期表中，同一「週期」的元素通常具有什麼共同點？",
-      ans: "電子層數相同",
-      bad: ["化學性質完全相同", "原子序相同", "全都是非金屬"],
-      exp: "週期表橫列為「週期」，代表電子殼層數相同。"
+    3: {
+      mcq: { stem: "兩段皆描寫秋風，甲文重蕭瑟、乙文重收穫，最貼切的判讀是？", opts: ["相同意象可因視角與立場呈現不同情感", "兩者必為同一作者", "乙文違反寫作常規", "甲文屬說明文"], ans: 0, exp: "段考常考同一意象在不同語境下的情感轉化。" },
+      tf:  { stem: "反詰句「豈非如此」在語氣上等同於肯定陳述。", opts: ["是（O）", "否（X）"], ans: 0, exp: "反詰句以疑問形式表達強烈肯定或否定。" },
+      fill:{ stem: "以反問強化語氣的修辭稱為____。", accepts: ["設問", "激問", "反詰"], ans: "激問 / 設問", exp: "明知故問並帶強烈語氣者為激問（反詰）。" }
     }
-  };
+  },
+  geo_5: {
+    passage: {
+      1: "地理第 5 課：認識東北亞海陸分布與基本氣候。",
+      2: "地理第 5 課：比較內陸與沿海溫差及風向影響。",
+      3: "地理第 5 課：結合地形抬升與季風方向推論降雪熱點。"
+    },
+    1: {
+      mcq: { stem: "東北亞冬季常見的季風方向大致為？", opts: ["偏北風／西北風", "偏南風", "赤道無風帶", "恆定東風"], ans: 0, exp: "冬季大陸冷高壓向外吹出偏北／西北季風。" },
+      tf:  { stem: "海洋比熱通常大於陸地。", opts: ["是（O）", "否（X）"], ans: 0, exp: "水體升溫與降溫較慢，比熱較大。" },
+      fill:{ stem: "氣流遇山脈被迫上升冷卻易形成____雨。", accepts: ["地形", "地形雨"], ans: "地形雨", exp: "迎風坡抬升水氣形成地形雨或降雪。" }
+    },
+    2: {
+      mcq: { stem: "同緯度下，內陸年溫差通常較沿海？", opts: ["大", "小", "完全相同", "無法比較"], ans: 0, exp: "陸地比熱小，冬冷夏熱、年溫差較大。" },
+      tf:  { stem: "冬季冷氣團經過海面後，水氣含量會增加。", opts: ["是（O）", "否（X）"], ans: 0, exp: "海面蒸發提供水氣，使氣團轉為涼溼。" },
+      fill:{ stem: "山脈阻擋氣流的那一側稱為____坡。", accepts: ["迎風"], ans: "迎風", exp: "直接面對氣流者為迎風坡。" }
+    },
+    3: {
+      mcq: { stem: "冷氣團南下經海域吸濕後遇山脈，最易在何處出現積雪？", opts: ["迎風山坡", "背風乾燥盆地", "赤道低壓帶", "無地形起伏平原"], ans: 0, exp: "迎風坡抬升冷卻凝結，降雪量最顯著。" },
+      tf:  { stem: "背風坡一定比迎風坡更潮濕多雨。", opts: ["是（O）", "否（X）"], ans: 1, exp: "背風坡常因下沉增溫而較乾燥。" },
+      fill:{ stem: "背風側因氣流下沉增溫導致乾燥的現象稱為____。", accepts: ["雨影", "焚風"], ans: "雨影效應", exp: "山脈背風側形成雨影區。" }
+    }
+  },
+  geo_6: {
+    passage: {
+      1: "地理第 6 課：東北亞產業轉型與人口趨勢。",
+      2: "地理第 6 課：區域分工與高附加價值製造。",
+      3: "地理第 6 課：少子高齡化對供應鏈與貿易的連鎖影響。"
+    },
+    1: {
+      mcq: { stem: "東北亞工業國面對勞力短缺，常推動？", opts: ["自動化與智慧製造", "全面退回農耕", "關閉港口", "停止研發"], ans: 0, exp: "自動化可降低對單純勞力的依賴。" },
+      tf:  { stem: "高附加價值產業通常仰賴技術與品牌。", opts: ["是（O）", "否（X）"], ans: 0, exp: "研發與設計能提升單位產值。" },
+      fill:{ stem: "依各地優勢配置不同生產階段稱為____分工。", accepts: ["區域", "產業"], ans: "區域", exp: "跨區配置研發、零組件與組裝即為區域分工。" }
+    },
+    2: {
+      mcq: { stem: "企業將研發留母國、組裝移海外，主因為？", opts: ["兼顧技術保護與成本控制", "放棄品質管理", "避免關稅優惠", "減少出口"], ans: 0, exp: "核心技術留本國、組裝外移控制成本。" },
+      tf:  { stem: "少子化只會影響學校招生，與產業無關。", opts: ["是（O）", "否（X）"], ans: 1, exp: "勞動力縮減會推動自動化與產業升級。" },
+      fill:{ stem: "人口老化常伴隨____率下降。", accepts: ["出生", "生育"], ans: "出生", exp: "少子高齡化結構常見出生率偏低。" }
+    },
+    3: {
+      mcq: { stem: "若某國提高半導體與生技比重，最能降低哪種風險？", opts: ["低價代工被取代的風險", "自然災害機率", "地球自轉速率", "海關查驗免除"], ans: 0, exp: "高門檻技術較不易被低成本地區快速取代。" },
+      tf:  { stem: "供應鏈分散可降低單一地區停工造成的斷鏈衝擊。", opts: ["是（O）", "否（X）"], ans: 0, exp: "多點布局能提升韌性。" },
+      fill:{ stem: "65 歲以上人口占總人口比例上升稱為____化。", accepts: ["高齡"], ans: "高齡", exp: "高齡化指老年人口比重增加。" }
+    }
+  }
+};
 
-  const t = templates[effectiveKey] || templates.sci_5_2;
-  const opts = shuffle([t.ans, ...t.bad]);
+function buildSciQuestion(scopeKey, diff, type) {
+  const label = "理化・第5～6章";
+  const scopeMap = {
+    sci_5_1: "5.1 溫度與溫度計", sci_5_2: "5.2 熱量與比熱", sci_5_3: "5.3 熱對物質的影響", sci_5_4: "5.4 熱的傳播方式",
+    sci_6_1: "6.1 元素的探索", sci_6_2: "6.2 元素週期表", sci_6_3: "6.3 化合物與原子概念", sci_6_4: "6.4 分子與化學式"
+  };
+  const scope = scopeMap[scopeKey] || "理化範圍";
+
+  if (scopeKey === "sci_5_2") {
+    const m = diff === 1 ? 100 : diff === 2 ? 200 : 250;
+    const dT = diff === 1 ? 10 : diff === 2 ? 15 : 24;
+    const H = m * dT;
+    if (type === "fill") {
+      return { stem: `（${DIFF_LABELS[diff]}）${m} g 水（s=1）升溫 ${dT} ℃，吸熱 ____ cal。`, accepts: [String(H)], ans: String(H), exp: `H = m×s×ΔT = ${m}×1×${dT} = ${H} cal。` };
+    }
+    if (type === "tf") {
+      const ok = diff !== 3;
+      return { stem: diff === 3 ? "比熱越大，相同質量與熱量下溫度變化越大。" : "水的比熱大，升溫與降溫都較慢。", opts: ["是（O）", "否（X）"], ans: ok ? 0 : 1, exp: "H = m×s×ΔT，s 越大則 ΔT 越小。" };
+    }
+    const opts = shuffle([`${H} cal`, `${H * 2} cal`, `${Math.round(H / 2)} cal`, `${m + dT} cal`]);
+    return {
+      passage: diff === 3 ? "計算題組：先確認質量單位為 g、比熱為 cal/(g·℃)，再代入 H = m × s × ΔT。" : "",
+      stem: `質量 ${m} g 的水升溫 ${dT} ℃，吸收熱量為？`,
+      opts, ans: opts.indexOf(`${H} cal`), exp: `H = ${m} × 1 × ${dT} = ${H} cal。`
+    };
+  }
+
+  if (scopeKey === "sci_6_4") {
+    const items = [
+      { f: "H₂O", n: 3, a: "H與O", desc: "1 個 H 分子與 2 個 O 原子？不對，是 2 個 H 與 1 個 O" },
+      { f: "NH₃", n: 4, a: "N與H", desc: "1 個 N 與 3 個 H 共 4 原子" },
+      { f: "CO₂", n: 3, a: "C與O", desc: "1 個 C 與 2 個 O 共 3 原子" }
+    ];
+    const p = items[diff - 1] || items[0];
+    if (type === "fill") {
+      return { stem: `1 個 ${p.f} 分子含有的原子總數為 ____ 個。`, accepts: [String(p.n)], ans: String(p.n), exp: `${p.f} 原子總數為 ${p.n}（${p.desc}）。` };
+    }
+    if (type === "tf") {
+      return { stem: "平衡化學反應時，可隨意修改化學式右下角數字。", opts: ["是（O）", "否（X）"], ans: 1, exp: "化學式右下角代表固定組成，不可隨意更改。" };
+    }
+    const opts = shuffle([`${p.n} 個`, `${p.n + 1} 個`, `${Math.max(1, p.n - 1)} 個`, `${p.n * 2} 個`]);
+    return {
+      passage: diff === 3 ? "化學式判讀：右下角數字僅修飾前一個元素符號。" : "",
+      stem: `1 個 ${p.f} 分子共有幾個原子？`,
+      opts, ans: opts.indexOf(`${p.n} 個`), exp: `${p.f} 含 ${p.n} 個原子（${p.desc}）。`
+    };
+  }
+
+  const bank = {
+    sci_5_1: { stem: "攝氏溫標 1 大氣壓下純水冰點與沸點為？", ans: "0℃ 與 100℃", bad: ["32℃ 與 212℃", "0℃ 與 273℃", "-10℃ 與 90℃"], exp: "攝氏溫標以 0℃ 為冰點、100℃ 為沸點。" },
+    sci_5_3: { stem: "雙金屬片受熱會向哪一側彎曲？", ans: "膨脹係數較小側", bad: ["膨脹係數較大側", "不會彎曲", "僅縮短"], exp: "外層伸長多、內層少，故向膨脹較小側彎曲。" },
+    sci_5_4: { stem: "太空傳熱主要靠哪種方式？", ans: "輻射", bad: ["傳導", "對流", "蒸發"], exp: "真空缺乏介質，僅能以輻射傳熱。" },
+    sci_6_1: { stem: "下列何者屬於元素？", ans: "氧氣（O₂）", bad: ["空氣", "食鹽水", "大理石"], exp: "元素由單一原子種類組成。" },
+    sci_6_2: { stem: "週期表中同一「族」的元素通常？", ans: "化學性質相似", bad: ["原子量相同", "質量數相同", "全為氣體"], exp: "同族價電子數相同，化學性質相似。" },
+    sci_6_3: { stem: "化合物與混合物的差異之一為？", ans: "固定組成比例", bad: ["無固定熔沸點", "可物理分離", "成分可任意變"], exp: "化合物具有固定組成比例。" }
+  }[scopeKey] || { stem: "溫度升高時，分子平均動能通常？", ans: "增大", bad: ["減小", "不變", "歸零"], exp: "溫度代表分子平均動能。" };
+
+  if (type === "tf") {
+    return { stem: `【${scope}】${bank.stem} 答案是「${bank.ans}」嗎？`, opts: ["是（O）", "否（X）"], ans: 0, exp: bank.exp };
+  }
+  if (type === "fill") {
+    return { stem: `【${scope}】${bank.stem}（填答案關鍵字）`, accepts: [bank.ans], ans: bank.ans, exp: bank.exp };
+  }
+  const opts = shuffle([bank.ans, ...bank.bad]);
   return {
-    id: `gen_${effectiveKey}_${Date.now()}_${genSeed++}`,
-    subject: t.subject, scopeKey: effectiveKey, label: t.label, scope: t.scope,
-    stem: t.stem, opts, ans: opts.indexOf(t.ans), explain: t.exp
+    passage: diff === 3 ? `【${scope} 挑戰】先排除與章節定義矛盾的選項。` : "",
+    stem: bank.stem, opts, ans: opts.indexOf(bank.ans), exp: bank.exp
   };
 }
 
-let bank = JSON.parse(localStorage.getItem(LS.bank) || "null") || [...SEED_BANK];
-let wrongIds = new Set(JSON.parse(localStorage.getItem(LS.wrong) || "[]"));
-let stats = JSON.parse(localStorage.getItem(LS.stats) || '{"done":0,"ok":0}');
-let autoGen = JSON.parse(localStorage.getItem(LS.auto) ?? "true");
+function buildQuestion(scopeKey, forcedType, diff) {
+  const meta = ALL_SCOPES.find(s => s.key === scopeKey) || ALL_SCOPES[0];
+  const type = forcedType === "auto" ? TYPES[Math.floor(Math.random() * TYPES.length)] : forcedType;
+  let raw;
+  let passage = "";
+
+  if (meta.sub === "science") {
+    raw = buildSciQuestion(meta.key, diff, type);
+    passage = type === "case" ? (raw.passage || `理化 ${meta.scope} 情境判讀。`) : "";
+  } else {
+    const ch = CHAPTER_DIFF[meta.key];
+    const levelObj = ch[diff] || ch[2];
+    raw = levelObj[type] || levelObj.mcq;
+    passage = type === "case" ? (ch.passage[diff] || ch.passage[2]) : "";
+  }
+
+  return {
+    id: `${meta.key}_d${diff}_${type}_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+    subject: meta.sub, scopeKey: meta.key, label: meta.label, scope: meta.scope,
+    diff, type, passage, stem: raw.stem,
+    opts: raw.opts || null, accepts: raw.accepts || null, ans: raw.ans, explain: raw.exp
+  };
+}
+
+let bank = JSON.parse(localStorage.getItem(LS.bank) || "null") || [];
+let wrongBank = JSON.parse(localStorage.getItem(LS.wrong) || "[]");
+let stats = JSON.parse(localStorage.getItem(LS.stats) || '{"done":0,"ok":0,"streakOk":0,"streakBad":0}');
+let seenScopes = new Set(JSON.parse(localStorage.getItem(LS.seenScopes) || "[]"));
+let cursor = Number(localStorage.getItem(LS.cursor) || "0");
+let currentDiff = Number(localStorage.getItem(LS.diff) || "2");
 let wrongOnly = false;
 let current = null;
 let answered = false;
 
+function effectiveDiff() {
+  const mode = document.getElementById("diffModeSel").value;
+  return mode === "auto" ? currentDiff : Number(mode);
+}
+
+function updateDiffBadge() {
+  const lv = effectiveDiff();
+  const badge = document.getElementById("diffBadge");
+  const modeTxt = document.getElementById("diffModeSel").value === "auto" ? "自動" : "鎖定";
+  badge.textContent = `難度(${modeTxt})：${DIFF_LABELS[lv]} (Lv.${lv})`;
+  badge.className = `badge lv-${lv}`;
+}
+
 function save() {
-  localStorage.setItem(LS.bank, JSON.stringify(bank.slice(-500)));
-  localStorage.setItem(LS.wrong, JSON.stringify([...wrongIds]));
+  localStorage.setItem(LS.bank, JSON.stringify(bank.slice(-600)));
+  localStorage.setItem(LS.wrong, JSON.stringify(wrongBank.slice(-200)));
   localStorage.setItem(LS.stats, JSON.stringify(stats));
-  localStorage.setItem(LS.auto, JSON.stringify(autoGen));
+  localStorage.setItem(LS.seenScopes, JSON.stringify([...seenScopes]));
+  localStorage.setItem(LS.cursor, String(cursor));
+  localStorage.setItem(LS.diff, String(currentDiff));
+
   document.getElementById("kpiTotal").textContent = bank.length;
   document.getElementById("kpiDone").textContent = stats.done;
   document.getElementById("kpiRate").textContent = stats.done ? Math.round((stats.ok / stats.done) * 100) + "%" : "0%";
-  document.getElementById("wrongCnt").textContent = wrongIds.size;
-  document.getElementById("kpiAuto").textContent = autoGen ? "開啟" : "關閉";
+  document.getElementById("kpiStreak").textContent = `${stats.streakOk} / ${stats.streakBad}`;
+  document.getElementById("kpiCoverage").textContent = `${seenScopes.size}/${ALL_SCOPES.length}`;
+  document.getElementById("wrongCnt").textContent = wrongBank.length;
+  updateDiffBadge();
 }
 
 function setStatus(txt) {
   document.getElementById("syncStatus").textContent = "狀態：" + txt;
 }
 
-function filteredPool() {
-  const sub = document.getElementById("subjectSel").value;
-  const sc = document.getElementById("scopeSel").value;
-  return bank.filter(q =>
-    (sub === "all" || q.subject === sub) &&
-    (sc === "all" || q.scopeKey === sc) &&
-    (!wrongOnly || wrongIds.has(q.id))
-  );
-}
-
-function pickNext(forceNew = false) {
+function pickNext() {
   answered = false;
   const sub = document.getElementById("subjectSel").value;
   const sc = document.getElementById("scopeSel").value;
-  let pool = filteredPool();
+  const tp = document.getElementById("typeSel").value;
+  const lv = effectiveDiff();
 
-  if ((forceNew && autoGen && !wrongOnly) || pool.length === 0) {
-    const q = genByScope(sub, sc);
-    bank.push(q);
-    save();
-    current = q;
-    setStatus("已依範圍自動出題");
-  } else {
-    current = pool[Math.floor(Math.random() * pool.length)];
+  if (wrongOnly && wrongBank.length) {
+    const pool = wrongBank.filter(q => (sub === "all" || q.subject === sub) && (sc === "all" || q.scopeKey === sc));
+    if (pool.length) {
+      current = pool[Math.floor(Math.random() * pool.length)];
+      renderQ();
+      return;
+    }
   }
+
+  let targetScope = sc;
+  if (targetScope === "all") {
+    const candidates = sub === "all" ? ALL_SCOPES : ALL_SCOPES.filter(s => s.sub === sub);
+    targetScope = candidates[cursor % candidates.length].key;
+    cursor += 1;
+  }
+
+  const q = buildQuestion(targetScope, tp, lv);
+  bank.push(q);
+  seenScopes.add(targetScope);
+  current = q;
+  save();
+  setStatus(`${DIFF_LABELS[lv]}・${TYPE_NAMES[q.type]}・${q.scope}`);
   renderQ();
 }
 
 function renderQ() {
+  document.getElementById("qType").textContent = TYPE_NAMES[current.type];
+  document.getElementById("qDiff").textContent = `${DIFF_LABELS[current.diff]} (Lv.${current.diff})`;
   document.getElementById("qMeta").textContent = `${current.label} ｜ ${current.scope}`;
+  const pas = document.getElementById("qPassage");
+  if (current.passage) { pas.style.display = "block"; pas.textContent = current.passage; }
+  else { pas.style.display = "none"; }
   document.getElementById("qStem").textContent = current.stem;
   document.getElementById("qExplain").style.display = "none";
 
   const box = document.getElementById("qOpts");
+  const fillBox = document.getElementById("fillBox");
   box.innerHTML = "";
+  fillBox.style.display = "none";
+
+  if (current.type === "fill") {
+    fillBox.style.display = "flex";
+    const inp = document.getElementById("fillInput");
+    inp.value = "";
+    inp.disabled = false;
+    inp.focus();
+    return;
+  }
+
+  const keys = current.type === "tf" ? ["O", "X"] : ["A", "B", "C", "D"];
   current.opts.forEach((text, i) => {
     const btn = document.createElement("button");
     btn.className = "opt";
-    btn.innerHTML = `<span class="opt-key">${"ABCD"[i]}</span><span>${text}</span>`;
-    btn.onclick = () => gradeAnswer(i);
+    btn.innerHTML = `<span class="opt-key">${keys[i]}</span><span>${text}</span>`;
+    btn.onclick = () => gradeChoice(i);
     box.appendChild(btn);
   });
 }
 
-function gradeAnswer(idx, revealOnly = false) {
-  if (!current) return;
+function adjustAdaptiveDifficulty(isCorrect) {
+  if (document.getElementById("diffModeSel").value !== "auto") return;
+  if (isCorrect) {
+    stats.streakOk += 1;
+    stats.streakBad = 0;
+    if (stats.streakOk >= 2 && currentDiff < 3) {
+      currentDiff += 1;
+      stats.streakOk = 0;
+      setStatus(`連對升難度 → ${DIFF_LABELS[currentDiff]}`);
+    }
+  } else {
+    stats.streakBad += 1;
+    stats.streakOk = 0;
+    if (stats.streakBad >= 2 && currentDiff > 1) {
+      currentDiff -= 1;
+      stats.streakBad = 0;
+      setStatus(`連錯降難度 → ${DIFF_LABELS[currentDiff]}`);
+    }
+  }
+}
+
+function recordResult(isCorrect, userLabel, ansLabel) {
+  if (answered) return;
+  answered = true;
+  stats.done += 1;
+  const tag = document.getElementById("qResultTag");
+  if (isCorrect) {
+    stats.ok += 1;
+    wrongBank = wrongBank.filter(item => item.id !== current.id);
+    tag.className = "result-tag ok";
+    tag.textContent = `答對了！標準答案：${ansLabel}`;
+  } else {
+    if (!wrongBank.some(item => item.id === current.id)) wrongBank.push(current);
+    tag.className = "result-tag bad";
+    tag.textContent = `答錯了（你作答：${userLabel}）｜標準答案：${ansLabel}`;
+  }
+  adjustAdaptiveDifficulty(isCorrect);
+  document.getElementById("qExplainText").textContent = `詳解：${current.explain}`;
+  document.getElementById("qExplain").style.display = "block";
+  save();
+}
+
+function gradeChoice(idx) {
+  if (!current || current.type === "fill") return;
   const btns = [...document.querySelectorAll("#qOpts .opt")];
   btns.forEach(b => b.classList.remove("ok", "bad"));
   btns[current.ans]?.classList.add("ok");
+  if (idx !== current.ans) btns[idx]?.classList.add("bad");
+  const keys = current.type === "tf" ? ["O", "X"] : ["A", "B", "C", "D"];
+  recordResult(idx === current.ans, keys[idx], keys[current.ans]);
+}
 
+function gradeFill() {
+  if (!current || current.type !== "fill" || answered) return;
+  const inp = document.getElementById("fillInput");
+  const val = inp.value.trim();
+  const norm = (s) => s.replace(/\s+/g, "").toLowerCase();
+  const ok = (current.accepts || []).some(a => norm(a) === norm(val));
+  inp.disabled = true;
+  recordResult(ok, val || "未填寫", current.ans);
+}
+
+function revealAnswer() {
+  if (!current) return;
   const tag = document.getElementById("qResultTag");
-  if (!revealOnly && !answered) {
-    answered = true;
-    stats.done += 1;
-    if (idx === current.ans) {
-      stats.ok += 1;
-      wrongIds.delete(current.id);
-      tag.className = "result-tag ok";
-      tag.textContent = `答對了！正確答案：${"ABCD"[current.ans]}`;
-    } else {
-      btns[idx]?.classList.add("bad");
-      wrongIds.add(current.id);
-      tag.className = "result-tag bad";
-      tag.textContent = `答錯了（你選 ${"ABCD"[idx]}），正確答案：${"ABCD"[current.ans]}`;
-    }
-    save();
-  } else if (revealOnly) {
+  if (current.type === "fill") {
+    document.getElementById("fillInput").value = current.ans;
     tag.className = "result-tag ok";
-    tag.textContent = `標準解答：${"ABCD"[current.ans]}`;
+    tag.textContent = `標準答案：${current.ans}`;
+  } else {
+    const btns = [...document.querySelectorAll("#qOpts .opt")];
+    btns[current.ans]?.classList.add("ok");
+    const keys = current.type === "tf" ? ["O", "X"] : ["A", "B", "C", "D"];
+    tag.className = "result-tag ok";
+    tag.textContent = `標準答案：${keys[current.ans]}`;
   }
-
   document.getElementById("qExplainText").textContent = `詳解：${current.explain}`;
   document.getElementById("qExplain").style.display = "block";
 }
@@ -447,66 +601,55 @@ async function checkAppUpdate() {
 }
 
 async function syncCloudBank() {
-  if (!SHEET_API_URL) {
-    setStatus("本地題庫＋自動出題就緒");
-    return;
-  }
-  setStatus("同步雲端題庫中...");
+  if (!SHEET_API_URL) { setStatus("自適應難度＋全章節就緒"); return; }
   try {
     const res = await fetch(`${SHEET_API_URL}?t=${Date.now()}`, { cache: "no-store" });
     const data = await res.json();
     if (Array.isArray(data.questions) && data.questions.length) {
-      const map = new Map(bank.map(q => [q.id, q]));
-      data.questions.forEach(q => map.set(q.id, q));
-      bank = [...map.values()];
+      bank = bank.concat(data.questions);
       save();
       setStatus(`已同步雲端（${bank.length} 題）`);
     }
-  } catch (_) {
-    setStatus("雲端同步失敗，改用本地題庫");
-  }
+  } catch (_) { setStatus("雲端同步失敗，改用本地題庫"); }
 }
 
 document.getElementById("verBadge").textContent = "v" + APP_VERSION;
-document.getElementById("subjectSel").onchange = () => pickNext(false);
-document.getElementById("scopeSel").onchange = () => pickNext(false);
-document.getElementById("btnNext").onclick = () => pickNext(autoGen);
-document.getElementById("btnReveal").onclick = () => gradeAnswer(current?.ans ?? 0, true);
+document.getElementById("subjectSel").onchange = () => { cursor = 0; pickNext(); };
+document.getElementById("scopeSel").onchange = pickNext;
+document.getElementById("typeSel").onchange = pickNext;
+document.getElementById("diffModeSel").onchange = () => { updateDiffBadge(); pickNext(); };
+document.getElementById("btnNext").onclick = pickNext;
+document.getElementById("btnReveal").onclick = revealAnswer;
+document.getElementById("btnSubmitFill").onclick = gradeFill;
 document.getElementById("btnWrong").onclick = (e) => {
   wrongOnly = !wrongOnly;
   e.currentTarget.classList.toggle("warn", wrongOnly);
-  pickNext(false);
-};
-document.getElementById("btnPlus10").onclick = () => {
-  const sub = document.getElementById("subjectSel").value;
-  const sc = document.getElementById("scopeSel").value;
-  for (let i = 0; i < 10; i++) bank.push(genByScope(sub, sc));
-  save();
-  setStatus("已新增 10 題範圍題");
-  pickNext(false);
-};
-document.getElementById("btnToggleAuto").onclick = () => {
-  autoGen = !autoGen;
-  save();
-  setStatus(autoGen ? "自動生題已開啟" : "自動生題已關閉");
+  pickNext();
 };
 document.getElementById("btnSync").onclick = async () => {
   await checkAppUpdate();
   await syncCloudBank();
-  pickNext(false);
+  pickNext();
 };
 document.getElementById("btnApplyUpdate").onclick = () => {
   location.href = location.pathname + "?v=" + Date.now();
 };
+document.getElementById("fillInput").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.stopPropagation();
+    if (!answered) gradeFill(); else pickNext();
+  }
+});
 document.addEventListener("keydown", (e) => {
   const k = e.key.toUpperCase();
-  if (["A", "B", "C", "D"].includes(k)) gradeAnswer("ABCD".indexOf(k));
-  if (e.key === "Enter") pickNext(autoGen);
+  if (current?.type === "mcq" && ["A", "B", "C", "D"].includes(k)) gradeChoice("ABCD".indexOf(k));
+  if (current?.type === "tf" && ["O", "X"].includes(k)) gradeChoice(k === "O" ? 0 : 1);
+  if (e.key === "Enter" && current?.type !== "fill") pickNext();
 });
 
 save();
 checkAppUpdate();
-syncCloudBank().finally(() => pickNext(false));
+syncCloudBank().finally(pickNext);
 </script>
 </body>
 </html>
