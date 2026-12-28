@@ -3,38 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>國二第三次月考｜自動更新難度刷題系統</title>
+  <title>國二第三次月考｜嚴格不重複刷題系統</title>
   <style>
     :root {
-      --bg: #f2f4f7;
-      --card: #ffffff;
-      --ink: #111827;
-      --sub: #6b7280;
-      --pri: #0071e3;
-      --ok: #16a34a;
-      --ok-bg: #dcfce7;
-      --bad: #dc2626;
-      --bad-bg: #fee2e2;
-      --line: #e5e7eb;
+      --bg: #f2f4f7; --card: #ffffff; --ink: #111827; --sub: #6b7280;
+      --pri: #0071e3; --ok: #16a34a; --ok-bg: #dcfce7;
+      --bad: #dc2626; --bad-bg: #fee2e2; --line: #e5e7eb;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", sans-serif;
-      background: var(--bg);
-      color: var(--ink);
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", sans-serif;
+      background: var(--bg); color: var(--ink);
     }
-    .wrap { max-width: 900px; margin: 16px auto 44px; padding: 0 14px; }
-    .topbar {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 12px; gap: 8px; flex-wrap: wrap;
-    }
+    .wrap { max-width: 940px; margin: 16px auto 44px; padding: 0 14px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
     .brand { font-size: 18px; font-weight: 700; }
     .badges { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-    .badge {
-      font-size: 12px; color: var(--sub); background: #e5e7eb;
-      padding: 4px 10px; border-radius: 999px; font-weight: 600;
-    }
+    .badge { font-size: 12px; color: var(--sub); background: #e5e7eb; padding: 4px 10px; border-radius: 999px; font-weight: 600; }
     .badge.lv-1 { background: #dcfce7; color: #166534; }
     .badge.lv-2 { background: #dbeafe; color: #1e40af; }
     .badge.lv-3 { background: #fef3c7; color: #92400e; }
@@ -43,13 +28,10 @@
       background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af;
       padding: 10px 14px; border-radius: 12px; margin-bottom: 12px; font-size: 14px;
     }
-    .card {
-      background: var(--card); border-radius: 16px; padding: 18px;
-      box-shadow: 0 4px 18px rgba(0,0,0,.05); margin-bottom: 12px;
-    }
+    .card { background: var(--card); border-radius: 16px; padding: 18px; box-shadow: 0 4px 18px rgba(0,0,0,.05); margin-bottom: 12px; }
     .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     select, button, input[type="text"] {
-      padding: 9px 13px; border-radius: 10px; border: 1px solid var(--line);
+      padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line);
       background: #fff; color: var(--ink); font-size: 14px; font-weight: 500;
     }
     button { cursor: pointer; }
@@ -62,14 +44,9 @@
     .kpi-row b { color: var(--ink); }
     .q-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
     .q-meta { font-size: 13px; color: var(--pri); font-weight: 600; }
-    .q-type {
-      font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
-      background: #e0f2fe; color: #0369a1;
-    }
-    .q-diff {
-      font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
-      background: #f3f4f6; color: #374151;
-    }
+    .q-type, .q-diff { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+    .q-type { background: #e0f2fe; color: #0369a1; }
+    .q-diff { background: #f3f4f6; color: #374151; }
     .q-passage {
       background: #f8fafc; border: 1px solid var(--line); border-radius: 12px;
       padding: 12px 14px; font-size: 14.5px; line-height: 1.65; color: #334155;
@@ -92,10 +69,7 @@
     .opt.bad .opt-key { background: var(--bad); color: #fff; }
     .fill-box { display: none; gap: 8px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
     .fill-box input { flex: 1; min-width: 200px; font-size: 16px; }
-    .result-tag {
-      display: inline-block; font-size: 13px; font-weight: 700;
-      padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;
-    }
+    .result-tag { display: inline-block; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
     .result-tag.ok { background: var(--ok-bg); color: #166534; }
     .result-tag.bad { background: var(--bad-bg); color: #991b1b; }
     .explain {
@@ -109,10 +83,10 @@
 <body>
   <div class="wrap">
     <div class="topbar">
-      <div class="brand">國二第三次月考｜自動更新難度刷題</div>
+      <div class="brand">國二第三次月考｜嚴格不重複刷題</div>
       <div class="badges">
-        <span class="badge lv-2" id="diffBadge">難度：進階 (Lv.2)</span>
-        <span class="badge" id="verBadge">v2.3.0</span>
+        <span class="badge lv-2" id="diffBadge">難度(自動)：進階 (Lv.2)</span>
+        <span class="badge" id="verBadge">v2.5.0</span>
       </div>
     </div>
 
@@ -157,13 +131,13 @@
           <option value="3">鎖定：段考挑戰 (Lv.3)</option>
         </select>
         <button id="btnWrong">錯題重練 (<span id="wrongCnt">0</span>)</button>
+        <button id="btnClearSeen">重置防重紀錄</button>
         <button class="pri" id="btnSync">同步更新</button>
       </div>
       <div class="kpi-row">
-        <span>題庫：<b id="kpiTotal">0</b></span>
+        <span>不重複已出：<b id="kpiUnique">0</b> 題</span>
         <span>作答：<b id="kpiDone">0</b></span>
         <span>答對率：<b id="kpiRate">0%</b></span>
-        <span>連對／連錯：<b id="kpiStreak">0 / 0</b></span>
         <span>章節覆蓋：<b id="kpiCoverage">0/11</b></span>
         <span id="syncStatus">狀態：就緒</span>
       </div>
@@ -187,15 +161,15 @@
         <div id="qExplainText"></div>
       </div>
       <div class="footer-actions">
-        <button class="pri" id="btnNext">下一題（Enter）</button>
+        <button class="pri" id="btnNext">下一題（不重複）</button>
         <button id="btnReveal">直接對答與看詳解</button>
       </div>
-      <div class="hint">連對 2 題自動升難度、連錯 2 題自動降難度；快捷鍵：單選 A–D、是非 O/X、填充 Enter。</div>
+      <div class="hint">嚴格防重：已出過的題目簽章會保存，下一題優先出未見過的變形；快捷鍵 A–D、O/X、Enter。</div>
     </div>
   </div>
 
 <script>
-const APP_VERSION = "2.3.0";
+const APP_VERSION = "2.5.0";
 const VERSION_URL = "./version.json";
 const SHEET_API_URL = "";
 
@@ -218,12 +192,12 @@ const ALL_SCOPES = [
 ];
 
 const LS = {
-  bank: "g8_m3_bank_v23",
-  wrong: "g8_m3_wrong_v23",
-  stats: "g8_m3_stats_v23",
-  seenScopes: "g8_m3_scopes_v23",
-  cursor: "g8_m3_cursor_v23",
-  diff: "g8_m3_diff_v23"
+  seenSigs: "g8_m3_seen_sigs_v25",
+  wrong: "g8_m3_wrong_v25",
+  stats: "g8_m3_stats_v25",
+  seenScopes: "g8_m3_scopes_v25",
+  cursor: "g8_m3_cursor_v25",
+  diff: "g8_m3_diff_v25"
 };
 
 const shuffle = (arr) => {
@@ -235,170 +209,134 @@ const shuffle = (arr) => {
   return a;
 };
 
-const CHAPTER_DIFF = {
-  cn_7_10: {
-    passage: {
-      1: "國文 2上 7～10 基礎提醒：先抓主詞與核心事件。",
-      2: "國文 2上 7～10 進階提醒：留意轉折詞前後的語氣變化。",
-      3: "國文 2上 7～10 挑戰提醒：比較雙重否定、反詰與誘答陷阱。"
-    },
-    1: {
-      mcq: { stem: "閱讀題組時，先找出「誰做了什麼事」，主要目的是？", opts: ["掌握主詞與核心事件", "背誦全部生字", "略過結論", "只看選項長度"], ans: 0, exp: "先定位主詞與動作，可快速建立文章骨架。" },
-      tf:  { stem: "作答國文段考時，看完題幹再看選項通常比盲猜準確。", opts: ["是（O）", "否（X）"], ans: 0, exp: "先理解題意再比對選項，能減少誤判。" },
-      fill:{ stem: "常見轉折詞「但是」可替換為「____」。（填兩字）", accepts: ["然而", "不過", "可是"], ans: "然而 / 不過 / 可是", exp: "三者皆可表示語意轉折。" }
-    },
-    2: {
-      mcq: { stem: "遇到「下列何者最『不』恰當」的反向題，第一步應？", opts: ["圈出否定詞並逐項刪去", "選最長的選項", "跳過題幹", "直接選 D"], ans: 0, exp: "標記否定詞可避免把正確敘述誤判為答案。" },
-      tf:  { stem: "文言短文中，轉折詞後面的句子通常不重要。", opts: ["是（O）", "否（X）"], ans: 1, exp: "轉折詞後常承載作者真正立場。" },
-      fill:{ stem: "成語填空需同時核對褒貶與____對象。", accepts: ["主詞", "適用", "語境"], ans: "主詞 / 語境", exp: "同義詞彙仍須符合主詞與情境。" }
-    },
-    3: {
-      mcq: { stem: "兩段皆描寫秋風，甲文重蕭瑟、乙文重收穫，最貼切的判讀是？", opts: ["相同意象可因視角與立場呈現不同情感", "兩者必為同一作者", "乙文違反寫作常規", "甲文屬說明文"], ans: 0, exp: "段考常考同一意象在不同語境下的情感轉化。" },
-      tf:  { stem: "反詰句「豈非如此」在語氣上等同於肯定陳述。", opts: ["是（O）", "否（X）"], ans: 0, exp: "反詰句以疑問形式表達強烈肯定或否定。" },
-      fill:{ stem: "以反問強化語氣的修辭稱為____。", accepts: ["設問", "激問", "反詰"], ans: "激問 / 設問", exp: "明知故問並帶強烈語氣者為激問（反詰）。" }
-    }
-  },
-  geo_5: {
-    passage: {
-      1: "地理第 5 課：認識東北亞海陸分布與基本氣候。",
-      2: "地理第 5 課：比較內陸與沿海溫差及風向影響。",
-      3: "地理第 5 課：結合地形抬升與季風方向推論降雪熱點。"
-    },
-    1: {
-      mcq: { stem: "東北亞冬季常見的季風方向大致為？", opts: ["偏北風／西北風", "偏南風", "赤道無風帶", "恆定東風"], ans: 0, exp: "冬季大陸冷高壓向外吹出偏北／西北季風。" },
-      tf:  { stem: "海洋比熱通常大於陸地。", opts: ["是（O）", "否（X）"], ans: 0, exp: "水體升溫與降溫較慢，比熱較大。" },
-      fill:{ stem: "氣流遇山脈被迫上升冷卻易形成____雨。", accepts: ["地形", "地形雨"], ans: "地形雨", exp: "迎風坡抬升水氣形成地形雨或降雪。" }
-    },
-    2: {
-      mcq: { stem: "同緯度下，內陸年溫差通常較沿海？", opts: ["大", "小", "完全相同", "無法比較"], ans: 0, exp: "陸地比熱小，冬冷夏熱、年溫差較大。" },
-      tf:  { stem: "冬季冷氣團經過海面後，水氣含量會增加。", opts: ["是（O）", "否（X）"], ans: 0, exp: "海面蒸發提供水氣，使氣團轉為涼溼。" },
-      fill:{ stem: "山脈阻擋氣流的那一側稱為____坡。", accepts: ["迎風"], ans: "迎風", exp: "直接面對氣流者為迎風坡。" }
-    },
-    3: {
-      mcq: { stem: "冷氣團南下經海域吸濕後遇山脈，最易在何處出現積雪？", opts: ["迎風山坡", "背風乾燥盆地", "赤道低壓帶", "無地形起伏平原"], ans: 0, exp: "迎風坡抬升冷卻凝結，降雪量最顯著。" },
-      tf:  { stem: "背風坡一定比迎風坡更潮濕多雨。", opts: ["是（O）", "否（X）"], ans: 1, exp: "背風坡常因下沉增溫而較乾燥。" },
-      fill:{ stem: "背風側因氣流下沉增溫導致乾燥的現象稱為____。", accepts: ["雨影", "焚風"], ans: "雨影效應", exp: "山脈背風側形成雨影區。" }
-    }
-  },
-  geo_6: {
-    passage: {
-      1: "地理第 6 課：東北亞產業轉型與人口趨勢。",
-      2: "地理第 6 課：區域分工與高附加價值製造。",
-      3: "地理第 6 課：少子高齡化對供應鏈與貿易的連鎖影響。"
-    },
-    1: {
-      mcq: { stem: "東北亞工業國面對勞力短缺，常推動？", opts: ["自動化與智慧製造", "全面退回農耕", "關閉港口", "停止研發"], ans: 0, exp: "自動化可降低對單純勞力的依賴。" },
-      tf:  { stem: "高附加價值產業通常仰賴技術與品牌。", opts: ["是（O）", "否（X）"], ans: 0, exp: "研發與設計能提升單位產值。" },
-      fill:{ stem: "依各地優勢配置不同生產階段稱為____分工。", accepts: ["區域", "產業"], ans: "區域", exp: "跨區配置研發、零組件與組裝即為區域分工。" }
-    },
-    2: {
-      mcq: { stem: "企業將研發留母國、組裝移海外，主因為？", opts: ["兼顧技術保護與成本控制", "放棄品質管理", "避免關稅優惠", "減少出口"], ans: 0, exp: "核心技術留本國、組裝外移控制成本。" },
-      tf:  { stem: "少子化只會影響學校招生，與產業無關。", opts: ["是（O）", "否（X）"], ans: 1, exp: "勞動力縮減會推動自動化與產業升級。" },
-      fill:{ stem: "人口老化常伴隨____率下降。", accepts: ["出生", "生育"], ans: "出生", exp: "少子高齡化結構常見出生率偏低。" }
-    },
-    3: {
-      mcq: { stem: "若某國提高半導體與生技比重，最能降低哪種風險？", opts: ["低價代工被取代的風險", "自然災害機率", "地球自轉速率", "海關查驗免除"], ans: 0, exp: "高門檻技術較不易被低成本地區快速取代。" },
-      tf:  { stem: "供應鏈分散可降低單一地區停工造成的斷鏈衝擊。", opts: ["是（O）", "否（X）"], ans: 0, exp: "多點布局能提升韌性。" },
-      fill:{ stem: "65 歲以上人口占總人口比例上升稱為____化。", accepts: ["高齡"], ans: "高齡", exp: "高齡化指老年人口比重增加。" }
-    }
-  }
+// 多變形模板庫（每個章節至少提供多組不同問法，降低重複率）
+const MULTI_TEMPLATES = {
+  cn_7_10: [
+    { type: "mcq", diff: 1, stem: "閱讀題組時，先圈出主詞與核心動作，主要目的是？", opts: ["掌握主詞與事件脈絡", "背誦全部生字", "跳過結語", "只看選項長度"], ans: 0, exp: "先抓主詞與動作，能快速建立文章骨架。" },
+    { type: "mcq", diff: 2, stem: "遇到「下列何者最『不』恰當」的反向題，第一步應？", opts: ["圈出否定詞並逐項刪去", "選最長的選項", "忽略題幹條件", "直接選 D"], ans: 0, exp: "標記否定詞可避免把正確敘述誤判為答案。" },
+    { type: "mcq", diff: 3, stem: "兩段皆寫秋風，甲重蕭瑟、乙重收穫，最貼切的判讀是？", opts: ["相同意象可因視角呈現不同情感", "必為同一作者", "乙文違反寫作常規", "甲文屬說明文"], ans: 0, exp: "段考常考同一意象在不同語境下的情感轉化。" },
+    { type: "tf",  diff: 1, stem: "先理解題意再比對選項，通常比盲猜更不易出錯。", opts: ["是（O）", "否（X）"], ans: 0, exp: "核對證據能有效降低誘答干擾。" },
+    { type: "tf",  diff: 2, stem: "文言短文中，轉折詞後面的句子通常不重要。", opts: ["是（O）", "否（X）"], ans: 1, exp: "轉折詞後常承載作者真正立場。" },
+    { type: "fill",diff: 2, stem: "常見轉折詞「然而、但是、____」常引出立場轉折。（填兩字）", accepts: ["可是", "不過", "只是"], ans: "可是 / 不過 / 只是", exp: "三者皆可表轉折。" },
+    { type: "case",diff: 3, passage: "甲文：「霜葉紅於二月花」；乙文：「秋風蕭瑟天氣涼」。", stem: "兩句對秋景的情感基調差異主要在於？", opts: ["甲偏明朗讚嘆、乙偏蒼涼低迴", "兩者皆為負面抱怨", "甲為議論文、乙為應用文", "無任何差異"], ans: 0, exp: "同一季節意象可因作者心境呈現不同色調。" }
+  ],
+  geo_5: [
+    { type: "mcq", diff: 1, stem: "東北亞冬季常見季風方向大致為？", opts: ["偏北風／西北風", "偏南風", "赤道無風帶", "恆定東風"], ans: 0, exp: "冬季大陸冷高壓向外吹出偏北／西北季風。" },
+    { type: "mcq", diff: 2, stem: "同緯度下，內陸年溫差通常較沿海？", opts: ["大", "小", "完全相同", "無法比較"], ans: 0, exp: "陸地比熱小，冬冷夏熱、年溫差較大。" },
+    { type: "mcq", diff: 3, stem: "冷氣團南下經海域吸濕後遇山脈，最易在何處積雪？", opts: ["迎風山坡", "背風乾燥盆地", "赤道低壓帶", "無起伏平原"], ans: 0, exp: "迎風坡抬升冷卻凝結，降雪量最顯著。" },
+    { type: "tf",  diff: 1, stem: "海洋比熱通常大於陸地。", opts: ["是（O）", "否（X）"], ans: 0, exp: "水體升溫與降溫較慢，比熱較大。" },
+    { type: "tf",  diff: 3, stem: "背風坡一定比迎風坡更潮濕多雨。", opts: ["是（O）", "否（X）"], ans: 1, exp: "背風坡常因下沉增溫而較乾燥。" },
+    { type: "fill",diff: 2, stem: "山脈阻擋氣流的那一側稱為____坡。", accepts: ["迎風"], ans: "迎風", exp: "直接面對氣流者為迎風坡。" },
+    { type: "case",diff: 3, passage: "某測站位於山脈西側，冬季盛行西北季風且降雪量高。", stem: "該測站最可能屬於下列哪種地形條件？", opts: ["冬季迎風坡", "夏季背風雨影區", "熱帶沙漠中心", "恆春半島南端"], ans: 0, exp: "迎西北風且多雪符合迎風坡特徵。" }
+  ],
+  geo_6: [
+    { type: "mcq", diff: 1, stem: "東北亞工業國面對勞力短缺，常推動？", opts: ["自動化與智慧製造", "全面退回農耕", "關閉港口", "停止研發"], ans: 0, exp: "自動化可降低對單純勞力依賴。" },
+    { type: "mcq", diff: 2, stem: "企業將研發留母國、組裝移海外，主因為？", opts: ["兼顧技術保護與成本控制", "放棄品質管理", "避免關稅優惠", "減少出口"], ans: 0, exp: "核心技術留本國、組裝外移控制成本。" },
+    { type: "mcq", diff: 3, stem: "提高半導體與生技比重，最能降低哪種風險？", opts: ["低價代工被取代的風險", "自然災害機率", "地球自轉速率", "海關查驗免除"], ans: 0, exp: "高門檻技術較不易被低成本地區快速取代。" },
+    { type: "tf",  diff: 2, stem: "少子化只會影響學校招生，與產業無關。", opts: ["是（O）", "否（X）"], ans: 1, exp: "勞動力縮減會推動自動化與升級。" },
+    { type: "fill",diff: 1, stem: "65 歲以上人口比例上升稱為____化。", accepts: ["高齡"], ans: "高齡", exp: "高齡化指老年人口比重增加。" },
+    { type: "case",diff: 3, passage: "某國將晶片設計留在國內，封測與組裝分散至多國。", stem: "此作法主要提升供應鏈的哪項能力？", opts: ["分散單點風險與韌性", "消除所有運輸成本", "免除關稅壁壘", "降低研發投入"], ans: 0, exp: "多點布局能降低單一地區停工衝擊。" }
+  ],
+  sci_5_1: [
+    { type: "mcq", diff: 1, stem: "攝氏溫標 1 大氣壓下純水冰點與沸點為？", opts: ["0℃ 與 100℃", "32℃ 與 212℃", "0℃ 與 273℃", "-10℃ 與 90℃"], ans: 0, exp: "攝氏溫標以 0℃ 為冰點、100℃ 為沸點。" },
+    { type: "tf",  diff: 1, stem: "一般液體溫度計主要利用熱脹冷縮原理測溫。", opts: ["是（O）", "否（X）"], ans: 0, exp: "溫度變化使液柱伸縮。" },
+    { type: "fill",diff: 2, stem: "溫度代表物體冷熱程度，與分子平均____能有關。", accepts: ["動", "動能"], ans: "動", exp: "溫度越高，分子平均動能越大。" },
+    { type: "case",diff: 3, passage: "將同一支溫度計由 5℃ 冰水移入 60℃ 熱水中。", stem: "液柱高度與刻度判讀變化為？", opts: ["先下降後上升（若先沾水蒸發）或直接上升", "全程不變", "直接歸零", "只會下降"], ans: 0, exp: "一般情況隨溫度升高而上升。" }
+  ],
+  sci_5_3: [
+    { type: "mcq", diff: 1, stem: "鐵軌接縫預留伸縮縫的主要目的是？", opts: ["避免高溫膨脹拱起變形", "加快列車煞車", "降低鐵軌重量", "防止生鏽"], ans: 0, exp: "熱脹冷縮會使鐵軌受熱伸長。" },
+    { type: "tf",  diff: 2, stem: "水在 0℃ 加熱到 4℃ 時，體積會隨溫度上升而變大。", opts: ["是（O）", "否（X）"], ans: 1, exp: "水在 0℃～4℃ 體積縮小、密度增大。" },
+    { type: "fill",diff: 2, stem: "雙金屬片受熱時，會向膨脹係數較____的一側彎曲。", accepts: ["小", "低", "少"], ans: "小", exp: "膨脹較多側伸長多，整體向膨脹較小側彎曲。" },
+    { type: "case",diff: 3, passage: "寒冬湖面結冰，但湖底魚類仍可存活。", stem: "主要與水的哪項特性有關？", opts: ["4℃ 密度最大、冰浮於水面保溫", "冰的密度大於水", "水沒有比熱", "0℃ 以下會沸騰"], ans: 0, exp: "冰浮上層隔熱，湖底維持約 4℃。" }
+  ],
+  sci_5_4: [
+    { type: "mcq", diff: 1, stem: "太陽熱能穿過太空抵達地球，主要靠哪種方式？", opts: ["輻射", "傳導", "對流", "蒸發"], ans: 0, exp: "太空缺乏介質，僅能以輻射傳熱。" },
+    { type: "tf",  diff: 1, stem: "金屬通常比塑膠更容易以傳導方式傳熱。", opts: ["是（O）", "否（X）"], ans: 0, exp: "金屬具自由電子，傳導較快。" },
+    { type: "fill",diff: 2, stem: "流體因冷熱密度不同而產生的循環傳熱稱為____。", accepts: ["對流"], ans: "對流", exp: "熱升冷降形成對流。" },
+    { type: "case",diff: 3, passage: "冷氣裝在牆壁高處、暖氣裝在地面附近。", stem: "共同原理是？", opts: ["利用對流讓冷下沉、熱上升", "減少輻射干擾", "提高比熱", "阻斷傳導"], ans: 0, exp: "冷空氣下沉、暖空氣上升加速循環。" }
+  ],
+  sci_6_1: [
+    { type: "mcq", diff: 1, stem: "下列何者屬於「元素」？", opts: ["氧氣（O₂）", "空氣", "食鹽水", "大理石"], ans: 0, exp: "氧氣由單一氧元素組成。" },
+    { type: "tf",  diff: 2, stem: "元素符號若由兩個字母組成，第一個大寫、第二個小寫。", opts: ["是（O）", "否（X）"], ans: 0, exp: "如 Cu、Fe、Na。" },
+    { type: "fill",diff: 2, stem: "銅的元素符號為____。", accepts: ["Cu", "cu"], ans: "Cu", exp: "銅符號為 Cu。" },
+    { type: "case",diff: 3, passage: "某物質加熱後產生氣體與殘留物，且性質不同。", stem: "最可能是？", opts: ["化合物或發生化學變化", "純金屬元素", "理想氣體", "絕對零度固體"], ans: 0, exp: "能分解出不同性質物質者多為化合物。" }
+  ],
+  sci_6_2: [
+    { type: "mcq", diff: 2, stem: "元素週期表中，同一「族」的元素通常具有？", opts: ["相似的化學性質", "相同的質量數", "相同的中子數", "相同的密度"], ans: 0, exp: "同族價電子數相同，化學性質相似。" },
+    { type: "tf",  diff: 2, stem: "週期表中的「週期」指的是直行，「族」指的是橫列。", opts: ["是（O）", "否（X）"], ans: 1, exp: "橫列為週期、直行為族。" },
+    { type: "fill",diff: 2, stem: "週期表最右側惰性氣體活性極____。", accepts: ["低", "小", "弱"], ans: "低", exp: "鈍氣電子層穩定，不易反應。" },
+    { type: "case",diff: 3, passage: "某元素位於第 1 族（不含氫）。", stem: "最可能具備下列何種特性？", opts: ["活潑金屬、易形成 +1 價離子", "惰性氣體、不導電", "非金屬固體", "放射性液體"], ans: 0, exp: "鹼金屬易失去 1 個電子。" }
+  ],
+  sci_6_3: [
+    { type: "mcq", diff: 2, stem: "關於化合物的敘述，下列何者正確？", opts: ["由兩種以上元素依固定比例化合而成", "組成比例可隨意混合改變", "屬於混合物", "性質與組成元素完全相同"], ans: 0, exp: "化合物有固定組成比例。" },
+    { type: "tf",  diff: 2, stem: "化學反應中，原子不會憑空產生或消失。", opts: ["是（O）", "否（X）"], ans: 0, exp: "道耳吞原子說核心觀點。" },
+    { type: "fill",diff: 2, stem: "化合物與混合物最大的差異之一是具有____的組成比例。", accepts: ["固定", "一定"], ans: "固定", exp: "定比定律指出化合物組成比例固定。" },
+    { type: "case",diff: 3, passage: "氫氣與氧氣化合生成水後，性質與反應物皆不同。", stem: "說明？", opts: ["化合會產生新物質與新性質", "只是物理混合", "原子數量變少", "失去質量守恆"], ans: 0, exp: "化合形成新分子。" }
+  ]
 };
 
-function buildSciQuestion(scopeKey, diff, type) {
-  const label = "理化・第5～6章";
-  const scopeMap = {
-    sci_5_1: "5.1 溫度與溫度計", sci_5_2: "5.2 熱量與比熱", sci_5_3: "5.3 熱對物質的影響", sci_5_4: "5.4 熱的傳播方式",
-    sci_6_1: "6.1 元素的探索", sci_6_2: "6.2 元素週期表", sci_6_3: "6.3 化合物與原子概念", sci_6_4: "6.4 分子與化學式"
-  };
-  const scope = scopeMap[scopeKey] || "理化範圍";
+function buildParametricSci(scopeKey, diff, forcedType, sigIndex) {
+  const meta = ALL_SCOPES.find(s => s.key === scopeKey);
+  const type = forcedType === "auto" ? TYPES[sigIndex % TYPES.length] : forcedType;
 
   if (scopeKey === "sci_5_2") {
-    const m = diff === 1 ? 100 : diff === 2 ? 200 : 250;
-    const dT = diff === 1 ? 10 : diff === 2 ? 15 : 24;
+    const masses = [50, 100, 120, 150, 180, 200, 250, 300, 400, 500];
+    const dTs = [2, 3, 4, 5, 6, 8, 10, 12, 15, 18, 20, 25];
+    const m = masses[sigIndex % masses.length];
+    const dT = dTs[Math.floor(sigIndex / masses.length) % dTs.length];
     const H = m * dT;
+    const sig = `sci_5_2_${type}_${m}_${dT}`;
+
     if (type === "fill") {
-      return { stem: `（${DIFF_LABELS[diff]}）${m} g 水（s=1）升溫 ${dT} ℃，吸熱 ____ cal。`, accepts: [String(H)], ans: String(H), exp: `H = m×s×ΔT = ${m}×1×${dT} = ${H} cal。` };
+      return { sig, subject: "science", scopeKey, label: meta.label, scope: meta.scope, diff, type,
+        stem: `質量 ${m} g 的水（比熱 1 cal/g·℃）升溫 ${dT} ℃，需吸收 ____ cal 熱量。`,
+        accepts: [String(H)], ans: String(H), exp: `H = m×s×ΔT = ${m}×1×${dT} = ${H} cal。` };
     }
     if (type === "tf") {
-      const ok = diff !== 3;
-      return { stem: diff === 3 ? "比熱越大，相同質量與熱量下溫度變化越大。" : "水的比熱大，升溫與降溫都較慢。", opts: ["是（O）", "否（X）"], ans: ok ? 0 : 1, exp: "H = m×s×ΔT，s 越大則 ΔT 越小。" };
+      const ok = (m % 200 === 0);
+      return { sig, subject: "science", scopeKey, label: meta.label, scope: meta.scope, diff, type,
+        stem: `${m} g 的水升溫 ${dT} ℃ 需吸熱 ${ok ? H : H + 50} cal。`,
+        opts: ["是（O）", "否（X）"], ans: ok ? 0 : 1, exp: `實際熱量為 ${m}×1×${dT} = ${H} cal。` };
     }
-    const opts = shuffle([`${H} cal`, `${H * 2} cal`, `${Math.round(H / 2)} cal`, `${m + dT} cal`]);
-    return {
-      passage: diff === 3 ? "計算題組：先確認質量單位為 g、比熱為 cal/(g·℃)，再代入 H = m × s × ΔT。" : "",
-      stem: `質量 ${m} g 的水升溫 ${dT} ℃，吸收熱量為？`,
-      opts, ans: opts.indexOf(`${H} cal`), exp: `H = ${m} × 1 × ${dT} = ${H} cal。`
-    };
+    const opts = shuffle([`${H} cal`, `${H * 2} cal`, `${Math.max(10, Math.round(H / 2))} cal`, `${m + dT} cal`]);
+    return { sig, subject: "science", scopeKey, label: meta.label, scope: meta.scope, diff, type,
+      passage: type === "case" ? "熱量計算題組：確認單位為 g 與 cal/(g·℃) 後代入 H = m × s × ΔT。" : "",
+      stem: `質量 ${m} g 的水溫度上升 ${dT} ℃，吸收的熱量為？`,
+      opts, ans: opts.indexOf(`${H} cal`), exp: `H = ${m} × 1 × ${dT} = ${H} cal。` };
   }
 
-  if (scopeKey === "sci_6_4") {
-    const items = [
-      { f: "H₂O", n: 3, a: "H與O", desc: "1 個 H 分子與 2 個 O 原子？不對，是 2 個 H 與 1 個 O" },
-      { f: "NH₃", n: 4, a: "N與H", desc: "1 個 N 與 3 個 H 共 4 原子" },
-      { f: "CO₂", n: 3, a: "C與O", desc: "1 個 C 與 2 個 O 共 3 原子" }
-    ];
-    const p = items[diff - 1] || items[0];
-    if (type === "fill") {
-      return { stem: `1 個 ${p.f} 分子含有的原子總數為 ____ 個。`, accepts: [String(p.n)], ans: String(p.n), exp: `${p.f} 原子總數為 ${p.n}（${p.desc}）。` };
-    }
-    if (type === "tf") {
-      return { stem: "平衡化學反應時，可隨意修改化學式右下角數字。", opts: ["是（O）", "否（X）"], ans: 1, exp: "化學式右下角代表固定組成，不可隨意更改。" };
-    }
-    const opts = shuffle([`${p.n} 個`, `${p.n + 1} 個`, `${Math.max(1, p.n - 1)} 個`, `${p.n * 2} 個`]);
-    return {
-      passage: diff === 3 ? "化學式判讀：右下角數字僅修飾前一個元素符號。" : "",
-      stem: `1 個 ${p.f} 分子共有幾個原子？`,
-      opts, ans: opts.indexOf(`${p.n} 個`), exp: `${p.f} 含 ${p.n} 個原子（${p.desc}）。`
-    };
-  }
+  // sci_6_4
+  const molecules = [
+    { f: "H₂O", name: "水", atoms: 3, desc: "2 個 H + 1 個 O" },
+    { f: "CO₂", name: "二氧化碳", atoms: 3, desc: "1 個 C + 2 個 O" },
+    { f: "NH₃", name: "氨", atoms: 4, desc: "1 個 N + 3 個 H" },
+    { f: "CH₄", name: "甲烷", atoms: 5, desc: "1 個 C + 4 個 H" },
+    { f: "SO₂", name: "二氧化硫", atoms: 3, desc: "1 個 S + 2 個 O" },
+    { f: "H₂O₂", name: "過氧化氫", atoms: 4, desc: "2 個 H + 2 個 O" }
+  ];
+  const mol = molecules[sigIndex % molecules.length];
+  const mult = (Math.floor(sigIndex / molecules.length) % 3) + 1;
+  const totalAtoms = mol.atoms * mult;
+  const sig = `sci_6_4_${type}_${mol.f}_${mult}`;
 
-  const bank = {
-    sci_5_1: { stem: "攝氏溫標 1 大氣壓下純水冰點與沸點為？", ans: "0℃ 與 100℃", bad: ["32℃ 與 212℃", "0℃ 與 273℃", "-10℃ 與 90℃"], exp: "攝氏溫標以 0℃ 為冰點、100℃ 為沸點。" },
-    sci_5_3: { stem: "雙金屬片受熱會向哪一側彎曲？", ans: "膨脹係數較小側", bad: ["膨脹係數較大側", "不會彎曲", "僅縮短"], exp: "外層伸長多、內層少，故向膨脹較小側彎曲。" },
-    sci_5_4: { stem: "太空傳熱主要靠哪種方式？", ans: "輻射", bad: ["傳導", "對流", "蒸發"], exp: "真空缺乏介質，僅能以輻射傳熱。" },
-    sci_6_1: { stem: "下列何者屬於元素？", ans: "氧氣（O₂）", bad: ["空氣", "食鹽水", "大理石"], exp: "元素由單一原子種類組成。" },
-    sci_6_2: { stem: "週期表中同一「族」的元素通常？", ans: "化學性質相似", bad: ["原子量相同", "質量數相同", "全為氣體"], exp: "同族價電子數相同，化學性質相似。" },
-    sci_6_3: { stem: "化合物與混合物的差異之一為？", ans: "固定組成比例", bad: ["無固定熔沸點", "可物理分離", "成分可任意變"], exp: "化合物具有固定組成比例。" }
-  }[scopeKey] || { stem: "溫度升高時，分子平均動能通常？", ans: "增大", bad: ["減小", "不變", "歸零"], exp: "溫度代表分子平均動能。" };
-
-  if (type === "tf") {
-    return { stem: `【${scope}】${bank.stem} 答案是「${bank.ans}」嗎？`, opts: ["是（O）", "否（X）"], ans: 0, exp: bank.exp };
-  }
   if (type === "fill") {
-    return { stem: `【${scope}】${bank.stem}（填答案關鍵字）`, accepts: [bank.ans], ans: bank.ans, exp: bank.exp };
+    return { sig, subject: "science", scopeKey, label: meta.label, scope: meta.scope, diff, type,
+      stem: `${mult} 個 ${mol.f} 分子共含有 ____ 個原子。`,
+      accepts: [String(totalAtoms)], ans: String(totalAtoms), exp: `1 個 ${mol.f} 含 ${mol.atoms} 原子，${mult} 個共 ${totalAtoms} 原子。` };
   }
-  const opts = shuffle([bank.ans, ...bank.bad]);
-  return {
-    passage: diff === 3 ? `【${scope} 挑戰】先排除與章節定義矛盾的選項。` : "",
-    stem: bank.stem, opts, ans: opts.indexOf(bank.ans), exp: bank.exp
-  };
+  if (type === "tf") {
+    return { sig, subject: "science", scopeKey, label: meta.label, scope: meta.scope, diff, type,
+      stem: `${mult} 個 ${mol.f} 分子的原子總數為 ${totalAtoms} 個。`,
+      opts: ["是（O）", "否（X）"], ans: 0, exp: `${mult} × ${mol.atoms} = ${totalAtoms} 個原子（${mol.desc}）。` };
+  }
+  const opts = shuffle([`${totalAtoms} 個`, `${totalAtoms + 1} 個`, `${Math.max(1, totalAtoms - 1)} 個`, `${totalAtoms + 2} 個`]);
+  return { sig, subject: "science", scopeKey, label: meta.label, scope: meta.scope, diff, type,
+    passage: type === "case" ? "分子與化學式判讀：先算單一分子原子數，再乘以分子數。" : "",
+    stem: `${mult} 個「${mol.name}（${mol.f}）」分子共有幾個原子？`,
+    opts, ans: opts.indexOf(`${totalAtoms} 個`), exp: `${mult} × ${mol.atoms} = ${totalAtoms} 個原子。` };
 }
 
-function buildQuestion(scopeKey, forcedType, diff) {
-  const meta = ALL_SCOPES.find(s => s.key === scopeKey) || ALL_SCOPES[0];
-  const type = forcedType === "auto" ? TYPES[Math.floor(Math.random() * TYPES.length)] : forcedType;
-  let raw;
-  let passage = "";
-
-  if (meta.sub === "science") {
-    raw = buildSciQuestion(meta.key, diff, type);
-    passage = type === "case" ? (raw.passage || `理化 ${meta.scope} 情境判讀。`) : "";
-  } else {
-    const ch = CHAPTER_DIFF[meta.key];
-    const levelObj = ch[diff] || ch[2];
-    raw = levelObj[type] || levelObj.mcq;
-    passage = type === "case" ? (ch.passage[diff] || ch.passage[2]) : "";
-  }
-
-  return {
-    id: `${meta.key}_d${diff}_${type}_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
-    subject: meta.sub, scopeKey: meta.key, label: meta.label, scope: meta.scope,
-    diff, type, passage, stem: raw.stem,
-    opts: raw.opts || null, accepts: raw.accepts || null, ans: raw.ans, explain: raw.exp
-  };
-}
-
-let bank = JSON.parse(localStorage.getItem(LS.bank) || "null") || [];
+let seenSigs = new Set(JSON.parse(localStorage.getItem(LS.seenSigs) || "[]"));
 let wrongBank = JSON.parse(localStorage.getItem(LS.wrong) || "[]");
 let stats = JSON.parse(localStorage.getItem(LS.stats) || '{"done":0,"ok":0,"streakOk":0,"streakBad":0}');
 let seenScopes = new Set(JSON.parse(localStorage.getItem(LS.seenScopes) || "[]"));
@@ -422,17 +360,16 @@ function updateDiffBadge() {
 }
 
 function save() {
-  localStorage.setItem(LS.bank, JSON.stringify(bank.slice(-600)));
-  localStorage.setItem(LS.wrong, JSON.stringify(wrongBank.slice(-200)));
+  localStorage.setItem(LS.seenSigs, JSON.stringify([...seenSigs].slice(-2000)));
+  localStorage.setItem(LS.wrong, JSON.stringify(wrongBank.slice(-250)));
   localStorage.setItem(LS.stats, JSON.stringify(stats));
   localStorage.setItem(LS.seenScopes, JSON.stringify([...seenScopes]));
   localStorage.setItem(LS.cursor, String(cursor));
   localStorage.setItem(LS.diff, String(currentDiff));
 
-  document.getElementById("kpiTotal").textContent = bank.length;
+  document.getElementById("kpiUnique").textContent = seenSigs.size;
   document.getElementById("kpiDone").textContent = stats.done;
   document.getElementById("kpiRate").textContent = stats.done ? Math.round((stats.ok / stats.done) * 100) + "%" : "0%";
-  document.getElementById("kpiStreak").textContent = `${stats.streakOk} / ${stats.streakBad}`;
   document.getElementById("kpiCoverage").textContent = `${seenScopes.size}/${ALL_SCOPES.length}`;
   document.getElementById("wrongCnt").textContent = wrongBank.length;
   updateDiffBadge();
@@ -442,7 +379,7 @@ function setStatus(txt) {
   document.getElementById("syncStatus").textContent = "狀態：" + txt;
 }
 
-function pickNext() {
+function pickUniqueQuestion() {
   answered = false;
   const sub = document.getElementById("subjectSel").value;
   const sc = document.getElementById("scopeSel").value;
@@ -465,12 +402,64 @@ function pickNext() {
     cursor += 1;
   }
 
-  const q = buildQuestion(targetScope, tp, lv);
-  bank.push(q);
-  seenScopes.add(targetScope);
-  current = q;
-  save();
-  setStatus(`${DIFF_LABELS[lv]}・${TYPE_NAMES[q.type]}・${q.scope}`);
+  const meta = ALL_SCOPES.find(s => s.key === targetScope) || ALL_SCOPES[0];
+
+  // 1. 優先抽參數化章節（sci_5_2, sci_6_4）未見過的組合
+  if (targetScope === "sci_5_2" || targetScope === "sci_6_4") {
+    for (let i = 0; i < 160; i++) {
+      const idx = (seenSigs.size + i) % 160;
+      const q = buildParametricSci(targetScope, lv, tp, idx);
+      if (!seenSigs.has(q.sig)) {
+        seenSigs.add(q.sig);
+        seenScopes.add(targetScope);
+        current = q;
+        save();
+        setStatus(`不重複出題・${meta.scope}`);
+        renderQ();
+        return;
+      }
+    }
+  }
+
+  // 2. 其他章節從多變形模板庫挑未見過的題目
+  const list = MULTI_TEMPLATES[targetScope] || [];
+  const candidates = list.filter(item =>
+    (tp === "auto" || item.type === tp) &&
+    !seenSigs.has(`${targetScope}_${item.type}_${item.stem}`)
+  );
+
+  if (candidates.length) {
+    const picked = candidates[Math.floor(Math.random() * candidates.length)];
+    const sig = `${targetScope}_${picked.type}_${picked.stem}`;
+    seenSigs.add(sig);
+    seenScopes.add(targetScope);
+    current = {
+      id: sig, sig, subject: meta.sub, scopeKey: targetScope, label: meta.label, scope: meta.scope,
+      diff: picked.diff || lv, type: picked.type, passage: picked.passage || "",
+      stem: picked.stem, opts: picked.opts ? shuffle(picked.opts) : null,
+      accepts: picked.accepts || null, ans: picked.opts ? null : picked.ans, explain: picked.exp
+    };
+    if (current.opts && picked.opts) {
+      const ansText = picked.opts[picked.ans];
+      current.ans = current.opts.indexOf(ansText);
+    }
+    save();
+    setStatus(`不重複出題・${meta.scope}`);
+    renderQ();
+    return;
+  }
+
+  // 3. 若該範圍模板已全部刷完，提醒使用者重置防重紀錄
+  setStatus(`「${meta.scope}」題目已全部刷完，可按「重置防重紀錄」`);
+  current = {
+    id: "done_" + targetScope,
+    sig: "done_" + targetScope,
+    subject: meta.sub, scopeKey: targetScope, label: meta.label, scope: meta.scope,
+    diff: lv, type: "mcq", passage: "",
+    stem: `你已刷完「${meta.scope}」目前內建的所有不重複題目！要重新輪替請按「重置防重紀錄」，或切換其他章節。`,
+    opts: ["好的，我知道了"], ans: 0,
+    explain: "防重紀錄已保留你的作答進度；重置後可再次完整複習。"
+  };
   renderQ();
 }
 
@@ -492,12 +481,9 @@ function renderQ() {
   if (current.type === "fill") {
     fillBox.style.display = "flex";
     const inp = document.getElementById("fillInput");
-    inp.value = "";
-    inp.disabled = false;
-    inp.focus();
+    inp.value = ""; inp.disabled = false; inp.focus();
     return;
   }
-
   const keys = current.type === "tf" ? ["O", "X"] : ["A", "B", "C", "D"];
   current.opts.forEach((text, i) => {
     const btn = document.createElement("button");
@@ -511,36 +497,26 @@ function renderQ() {
 function adjustAdaptiveDifficulty(isCorrect) {
   if (document.getElementById("diffModeSel").value !== "auto") return;
   if (isCorrect) {
-    stats.streakOk += 1;
-    stats.streakBad = 0;
-    if (stats.streakOk >= 2 && currentDiff < 3) {
-      currentDiff += 1;
-      stats.streakOk = 0;
-      setStatus(`連對升難度 → ${DIFF_LABELS[currentDiff]}`);
-    }
+    stats.streakOk += 1; stats.streakBad = 0;
+    if (stats.streakOk >= 2 && currentDiff < 3) { currentDiff += 1; stats.streakOk = 0; }
   } else {
-    stats.streakBad += 1;
-    stats.streakOk = 0;
-    if (stats.streakBad >= 2 && currentDiff > 1) {
-      currentDiff -= 1;
-      stats.streakBad = 0;
-      setStatus(`連錯降難度 → ${DIFF_LABELS[currentDiff]}`);
-    }
+    stats.streakBad += 1; stats.streakOk = 0;
+    if (stats.streakBad >= 2 && currentDiff > 1) { currentDiff -= 1; stats.streakBad = 0; }
   }
 }
 
 function recordResult(isCorrect, userLabel, ansLabel) {
-  if (answered) return;
+  if (answered || current.id.startsWith("done_")) return;
   answered = true;
   stats.done += 1;
   const tag = document.getElementById("qResultTag");
   if (isCorrect) {
     stats.ok += 1;
-    wrongBank = wrongBank.filter(item => item.id !== current.id);
+    wrongBank = wrongBank.filter(item => item.sig !== current.sig);
     tag.className = "result-tag ok";
     tag.textContent = `答對了！標準答案：${ansLabel}`;
   } else {
-    if (!wrongBank.some(item => item.id === current.id)) wrongBank.push(current);
+    if (!wrongBank.some(item => item.sig === current.sig)) wrongBank.push(current);
     tag.className = "result-tag bad";
     tag.textContent = `答錯了（你作答：${userLabel}）｜標準答案：${ansLabel}`;
   }
@@ -575,14 +551,12 @@ function revealAnswer() {
   const tag = document.getElementById("qResultTag");
   if (current.type === "fill") {
     document.getElementById("fillInput").value = current.ans;
-    tag.className = "result-tag ok";
-    tag.textContent = `標準答案：${current.ans}`;
+    tag.className = "result-tag ok"; tag.textContent = `標準答案：${current.ans}`;
   } else {
     const btns = [...document.querySelectorAll("#qOpts .opt")];
     btns[current.ans]?.classList.add("ok");
     const keys = current.type === "tf" ? ["O", "X"] : ["A", "B", "C", "D"];
-    tag.className = "result-tag ok";
-    tag.textContent = `標準答案：${keys[current.ans]}`;
+    tag.className = "result-tag ok"; tag.textContent = `標準答案：${keys[current.ans]}`;
   }
   document.getElementById("qExplainText").textContent = `詳解：${current.explain}`;
   document.getElementById("qExplain").style.display = "block";
@@ -600,56 +574,38 @@ async function checkAppUpdate() {
   } catch (_) {}
 }
 
-async function syncCloudBank() {
-  if (!SHEET_API_URL) { setStatus("自適應難度＋全章節就緒"); return; }
-  try {
-    const res = await fetch(`${SHEET_API_URL}?t=${Date.now()}`, { cache: "no-store" });
-    const data = await res.json();
-    if (Array.isArray(data.questions) && data.questions.length) {
-      bank = bank.concat(data.questions);
-      save();
-      setStatus(`已同步雲端（${bank.length} 題）`);
-    }
-  } catch (_) { setStatus("雲端同步失敗，改用本地題庫"); }
-}
-
 document.getElementById("verBadge").textContent = "v" + APP_VERSION;
-document.getElementById("subjectSel").onchange = () => { cursor = 0; pickNext(); };
-document.getElementById("scopeSel").onchange = pickNext;
-document.getElementById("typeSel").onchange = pickNext;
-document.getElementById("diffModeSel").onchange = () => { updateDiffBadge(); pickNext(); };
-document.getElementById("btnNext").onclick = pickNext;
+document.getElementById("subjectSel").onchange = () => { cursor = 0; pickUniqueQuestion(); };
+document.getElementById("scopeSel").onchange = pickUniqueQuestion;
+document.getElementById("typeSel").onchange = pickUniqueQuestion;
+document.getElementById("diffModeSel").onchange = () => { updateDiffBadge(); pickUniqueQuestion(); };
+document.getElementById("btnNext").onclick = pickUniqueQuestion;
 document.getElementById("btnReveal").onclick = revealAnswer;
 document.getElementById("btnSubmitFill").onclick = gradeFill;
-document.getElementById("btnWrong").onclick = (e) => {
-  wrongOnly = !wrongOnly;
-  e.currentTarget.classList.toggle("warn", wrongOnly);
-  pickNext();
+document.getElementById("btnWrong").onclick = (e) => { wrongOnly = !wrongOnly; e.currentTarget.classList.toggle("warn", wrongOnly); pickUniqueQuestion(); };
+document.getElementById("btnClearSeen").onclick = () => {
+  seenSigs.clear();
+  seenScopes.clear();
+  cursor = 0;
+  save();
+  setStatus("已清空防重紀錄，重新開始輪替");
+  pickUniqueQuestion();
 };
-document.getElementById("btnSync").onclick = async () => {
-  await checkAppUpdate();
-  await syncCloudBank();
-  pickNext();
-};
-document.getElementById("btnApplyUpdate").onclick = () => {
-  location.href = location.pathname + "?v=" + Date.now();
-};
+document.getElementById("btnSync").onclick = async () => { await checkAppUpdate(); setStatus("防重引擎運作中"); };
+document.getElementById("btnApplyUpdate").onclick = () => { location.href = location.pathname + "?v=" + Date.now(); };
 document.getElementById("fillInput").addEventListener("keydown", (e) => {
-  if (e.key === "Enter") {
-    e.stopPropagation();
-    if (!answered) gradeFill(); else pickNext();
-  }
+  if (e.key === "Enter") { e.stopPropagation(); if (!answered) gradeFill(); else pickUniqueQuestion(); }
 });
 document.addEventListener("keydown", (e) => {
   const k = e.key.toUpperCase();
   if (current?.type === "mcq" && ["A", "B", "C", "D"].includes(k)) gradeChoice("ABCD".indexOf(k));
   if (current?.type === "tf" && ["O", "X"].includes(k)) gradeChoice(k === "O" ? 0 : 1);
-  if (e.key === "Enter" && current?.type !== "fill") pickNext();
+  if (e.key === "Enter" && current?.type !== "fill") pickUniqueQuestion();
 });
 
 save();
 checkAppUpdate();
-syncCloudBank().finally(pickNext);
+pickUniqueQuestion();
 </script>
 </body>
 </html>
